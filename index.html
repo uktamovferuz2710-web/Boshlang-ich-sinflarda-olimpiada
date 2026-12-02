@@ -340,7 +340,7 @@ footer{
  <div class="panel result">
   <h1 id="resultTitle">🎉 Olimpiada yakunlandi!</h1>
   <p id="resultStudent"></p>
-  <div class="result-score" id="totalScore">0 / 50,6</div>
+  <div class="result-score" id="totalScore">0 / 50,0</div>
   <p id="resultText">Sizning natijangiz</p>
  </div>
 
@@ -477,14 +477,14 @@ function setLang(value){
    subject: 0=Ona tili, 1=O‘qish, 2=Matematika
 */
 const questions=[
-/* ONA TILI: 3 ta 0.9, 4 ta 1.5, 3 ta 2.6 */
+/* ONA TILI: 3 ta 0.9, 3 ta 1.5, 4 ta 2.6 */
 {subject:0,points:.9,q:"Katta quti, ko‘zi bor, ko‘p narsani ko‘rsatar. Bu topishmoqning javobini toping.",opts:["Televizor","Muzlatkich","Soat","Radio"],correct:0,ru:"Большая коробка, есть глаз, много показывает. Отгадайте загадку.",ro:["Телевизор","Холодильник","Часы","Радио"]},
 {subject:0,points:.9,q:"So‘roq mazmunidagi gap oxiriga qaysi tinish belgisi qo‘yiladi?",opts:["Nuqta (.)","So‘roq belgisi (?)","Vergul (,)","Undov belgisi (!)"],correct:1,ru:"Какой знак ставится в конце вопросительного предложения?",ro:["Точка (.)","Вопросительный знак (?)","Запятая (,)","Восклицательный знак (!)"]},
 {subject:0,points:.9,q:"Nutqning qanday turlari bor?",opts:["Og‘zaki va yozma","Katta va kichik","Tez va sekin","Shirin va achchiq"],correct:0,ru:"Какие бывают виды речи?",ro:["Устная и письменная","Большая и маленькая","Быстрая и медленная","Сладкая и горькая"]},
 {subject:0,points:1.5,q:"Mazmun va grammatik jihatdan o‘zaro bog‘langan ikki yoki undan ortiq gaplar yig‘indisi nima deyiladi?",opts:["So‘z","Bo‘g‘in","Matn","Harf"],correct:2,ru:"Как называется совокупность двух или более предложений, связанных по смыслу и грамматически?",ro:["Слово","Слог","Текст","Буква"]},
 {subject:0,points:1.5,q:"Maqolni davom ettiring: “Oz gapir — ...”",opts:["Ko‘p kul","Soz gapir","Tez yur","Ko‘p o‘yna"],correct:1,ru:"Продолжите пословицу: «Мало говори — ...»",ro:["Много смейся","Говори по делу","Быстро ходи","Много играй"]},
 {subject:0,points:1.5,q:"Ufq nima?",opts:["Osmon bilan yer tutashgandek ko‘rinadigan chiziq","Quyosh chiqadigan uy","Daryoning boshlanish joyi","Bulutlarning rangi"],correct:0,ru:"Что такое горизонт?",ro:["Линия, где небо как будто соединяется с землёй","Дом, откуда выходит солнце","Начало реки","Цвет облаков"]},
-{subject:0,points:1.5,q:"Vergul to‘g‘ri qo‘llangan gapni toping.",opts:["Men olma nok va uzum oldim.","Men olma, nok va uzum oldim.","Men, olma nok va uzum oldim.","Men olma nok, va uzum oldim."],correct:1,ru:"Найдите предложение, в котором правильно поставлена запятая.",ro:["Я купил яблоки груши и виноград.","Я купил яблоки, груши и виноград.","Я, купил яблоки груши и виноград.","Я купил яблоки груши, и виноград."]},
+{subject:0,points:2.6,q:"Vergul to‘g‘ri qo‘llangan gapni toping.",opts:["Men olma nok va uzum oldim.","Men olma, nok va uzum oldim.","Men, olma nok va uzum oldim.","Men olma nok, va uzum oldim."],correct:1,ru:"Найдите предложение, в котором правильно поставлена запятая.",ro:["Я купил яблоки груши и виноград.","Я купил яблоки, груши и виноград.","Я, купил яблоки груши и виноград.","Я купил яблоки груши, и виноград."]},
 {subject:0,points:2.6,q:"O‘z fikrini bayon etib, tinglovchilarga ta’sir ko‘rsatish va ularni ishontirish san’ati nima deyiladi?",opts:["Rassomlik","Notiqlik","Qo‘shiqchilik","Raqs"],correct:1,ru:"Как называется искусство выражать свои мысли, влиять на слушателей и убеждать их?",ro:["Живопись","Ораторское искусство","Пение","Танец"]},
 {subject:0,points:2.6,q:"Qaysi biri darak gapga misol bo‘la oladi?",opts:["Bugun havo iliq.","Sen qayerga ketyapsan?","Kitobni och!","Voy, qanday chiroyli!"],correct:0,ru:"Какое предложение является повествовательным?",ro:["Сегодня тепло.","Куда ты идёшь?","Открой книгу!","Ах, как красиво!"]},
 {subject:0,points:2.6,q:"Matnga qo‘yilgan talablar to‘g‘ri berilgan javobni toping.",opts:["Gaplar tartibsiz yoziladi va mazmuni bo‘lmaydi.","Matn faqat bitta so‘zdan iborat bo‘ladi.","Matn mazmunli, izchil va gaplari o‘zaro bog‘langan bo‘lishi kerak.","Matnda faqat uzun so‘zlar ishlatiladi."],correct:2,ru:"Выберите правильные требования к тексту.",ro:["Предложения пишутся беспорядочно и не имеют смысла.","Текст состоит только из одного слова.","Текст должен быть содержательным, последовательным, а предложения — связанными.","В тексте используются только длинные слова."]},
@@ -494,14 +494,14 @@ const questions=[
 {subject:1,points:.9,q:"To‘qima voqealar va qahramonlar ishtirok etadigan, ko‘pincha yaxshilik yomonlik ustidan g‘alaba qozonadigan badiiy asar nima deb ataladi?",opts:["Hikoya","Ertak","Maqol","Topishmoq"],correct:1,ru:"Как называется художественное произведение с вымышленными событиями и героями, в котором добро часто побеждает зло?",ro:["Рассказ","Сказка","Пословица","Загадка"]},
 {subject:1,points:.9,q:"Ertaklarda Koshey qanday qahramon sifatida tasvirlanadi?",opts:["Mehribon va yordamchi qahramon","O‘lmaslik xususiyatiga ega yovuz qahramon","Quvnoq va dono hayvon","Sehrli yordamchi"],correct:1,ru:"Каким персонажем изображается Кощей в сказках?",ro:["Добрым помощником","Злым бессмертным персонажем","Весёлым и мудрым животным","Волшебным помощником"]},
 {subject:1,points:1.5,q:"Epitet nima?",opts:["Narsa yoki hodisaning belgisini obrazli ifodalovchi sifatlash","Voqealarni vaqt tartibida bayon qilish","Qofiyadosh so‘zlar ketma-ketligi","Asar qahramonining ismi"],correct:0,ru:"Что такое эпитет?",ro:["Образное определение, выразительно передающее признак предмета или явления","Изложение событий в хронологическом порядке","Последовательность рифмующихся слов","Имя героя произведения"]},
-{subject:1,points:1.5,q:"Po‘lat Mo‘minning she’ri to‘g‘ri berilgan qatorni toping.",opts:["«Sayrang, qushlar, tong kuylari»","«Qor malikasi»","«Xunuk o‘rdakcha»","«Zumrad va Qimmat»"],correct:0,ru:"Найдите правильно указанное стихотворение Пулата Мумина.",ro:["«Пойте, птицы, песни утра»","«Снежная королева»","«Гадкий утёнок»","«Зумрад и Киммат»"]},
-{subject:1,points:1.5,q:"Xayolparastlar kimlar?",opts:["Ko‘p xayol suradigan va orzu qiladigan kishilar","Faqat kitob yozadigan kishilar","Doimo sayohat qiladigan kishilar","Faqat sport bilan shug‘ullanadigan kishilar"],correct:0,ru:"Кто такие мечтатели?",ro:["Люди, которые часто мечтают и фантазируют","Люди, которые только пишут книги","Люди, которые постоянно путешествуют","Люди, которые занимаются только спортом"]},
+{subject:1,points:1.5,q:"Po‘lat Mo‘minning she’riy to‘plamlari to‘g‘ri berilgan qatorni toping.",opts:["«Sayrang, qushlar» va «Tong kuylari»","«Qor malikasi» va «Xunuk o‘rdakcha»","«Zumrad va Qimmat» va «Shum bola»","«Kichkina shahzoda» va «Robinzon Kruzo»"],correct:0,ru:"Найдите ряд, в котором правильно указаны сборники стихов Пулата Мумина.",ro:["«Пойте, птицы» и «Песни рассвета»","«Снежная королева» и «Гадкий утёнок»","«Зумрад и Киммат» и «Шум бола»","«Маленький принц» и «Робинзон Крузо»"]},
+{subject:1,points:1.5,q:"Xayolparastlar kimlar?",opts:["Ko‘p xayol suradigan, orzu va tasavvurga beriladigan kishilar","Faqat kitob yozadigan kishilar","Doimo sayohat qiladigan kishilar","Faqat sport bilan shug‘ullanadigan kishilar"],correct:0,ru:"Кто такие мечтатели?",ro:["Люди, которые часто мечтают и фантазируют","Люди, которые только пишут книги","Люди, которые постоянно путешествуют","Люди, которые занимаются только спортом"]},
 {subject:1,points:1.5,q:"Vinni-Pux ayig‘i obrazini kim yaratgan?",opts:["Aleksandr Pushkin","Alan Aleksandr Miln","Hans Kristian Andersen","Lev Tolstoy"],correct:1,ru:"Кто создал образ медвежонка Винни-Пуха?",ro:["Александр Пушкин","Алан Александр Милн","Ханс Кристиан Андерсен","Лев Толстой"]},
-{subject:1,points:2.6,q:"«Alvon» so‘zining ma’nosi nima?",opts:["Oppoq rang","Qirmizi, yorqin qizil rang","Och yashil rang","To‘q ko‘k rang"],correct:1,ru:"Что означает слово «алвон»?",ro:["Белый цвет","Алый, ярко-красный цвет","Светло-зелёный цвет","Тёмно-синий цвет"]},
-{subject:1,points:2.6,q:"Zahro Hasanova kim?",opts:["O‘zbek bolalar shoiri","Mashhur rassom","Bastakor","Sportchi"],correct:0,ru:"Кто такая Захро Хасанова?",ro:["Узбекская детская поэтесса","Известная художница","Композитор","Спортсменка"]},
+{subject:1,points:2.6,q:"«Alvon» so‘zi rangni bildirganda qanday ma’noni anglatadi?",opts:["Oppoq rang","Qirmizi, qip-qizil rang","Och yashil rang","To‘q ko‘k rang"],correct:1,ru:"Что означает слово «алвон», когда оно обозначает цвет?",ro:["Белый цвет","Алый, ярко-красный цвет","Светло-зелёный цвет","Тёмно-синий цвет"]},
+{subject:1,points:2.6,q:"Zahro Hasanova kim?",opts:["Bolalar uchun she’r va hikoyalar yozadigan o‘zbek shoira","Mashhur rassom","Bastakor","Sportchi"],correct:0,ru:"Кто такая Захро Хасанова?",ro:["Узбекская поэтесса, пишущая стихи и рассказы для детей","Известная художница","Композитор","Спортсменка"]},
 {subject:1,points:2.6,q:"Hans Kristian Andersen qayerlik yozuvchi va uning qaysi asarlari mashhur?",opts:["Daniyalik yozuvchi; «Xunuk o‘rdakcha» va «Qor malikasi»","Angliyalik yozuvchi; «Robinzon Kruzo» va «Gulliverning sayohatlari»","Fransiyalik yozuvchi; «Kichkina shahzoda» va «Qizil qalpoqcha»","O‘zbek yozuvchisi; «Shum bola» va «Sariq devni minib»"],correct:0,ru:"Откуда родом Ханс Кристиан Андерсен и какие его произведения известны?",ro:["Датский писатель; «Гадкий утёнок» и «Снежная королева»","Английский писатель; «Робинзон Крузо» и «Путешествия Гулливера»","Французский писатель; «Маленький принц» и «Красная шапочка»","Узбекский писатель; «Шум бола» и «Оседлав жёлтого дива»"]},
 
-/* MATEMATIKA: 3 ta 0.9, 3 ta 1.5, 4 ta 2.6 */
+/* MATEMATIKA: 4 ta 0.9, 3 ta 1.5, 3 ta 2.6 */
 {subject:2,points:.9,q:"Hisoblang: 35 + (19 − 5) = ?",opts:["52","59","49","45"],correct:2,ru:"Вычислите: 35 + (19 − 5) = ?",ro:["52","59","49","45"]},
 {subject:2,points:.9,q:"Ustun ko‘rinishida hisoblang: 65 − 19 = ?",opts:["46","26","48","32"],correct:0,ru:"Вычислите: 65 − 19 = ?",ro:["46","26","48","32"]},
 {subject:2,points:.9,q:"Tenglamani yeching: x + 17 = 15 + 16",opts:["15","24","31","14"],correct:3,ru:"Решите уравнение: x + 17 = 15 + 16",ro:["15","24","31","14"]},
@@ -509,7 +509,7 @@ const questions=[
 {subject:2,points:1.5,q:"Hisoblang va taqqoslang: 297 + 208  ____  907 − 452",opts:["<","=",">","Taqqoslab bo‘lmaydi"],correct:2,ru:"Вычислите и сравните: 297 + 208  ____  907 − 452",ro:["<","=",">","Нельзя сравнить"]},
 {subject:2,points:1.5,q:"Santimetrda ifodalang: 1 m 7 dm 8 cm = ?",opts:["178 cm","108 cm","170 cm","187 cm"],correct:0,ru:"Выразите в сантиметрах: 1 м 7 дм 8 см = ?",ro:["178 см","108 см","170 см","187 см"]},
 {subject:2,points:2.6,q:"273, 265 va 228 sonlar yig‘indisini toping.",opts:["766","866","666","676"],correct:0,ru:"Найдите сумму чисел 273, 265 и 228.",ro:["766","866","666","676"]},
-{subject:2,points:2.6,q:"Quyidagi yozuvlardan qaysi biri 9 ta o‘nlik va 8 ta birlikni bildiradi?",opts:["9 o‘nlik, 8 birlik","8 o‘nlik, 9 birlik","9 yuzlik, 8 birlik","9 birlik, 8 o‘nlik"],correct:0,ru:"Какая запись означает 9 десятков и 8 единиц?",ro:["9 десятков, 8 единиц","8 десятков, 9 единиц","9 сотен, 8 единиц","9 единиц, 8 десятков"]},
+{subject:2,points:.9,q:"Quyidagi yozuvlardan qaysi biri 9 ta o‘nlik va 8 ta birlikni bildiradi?",opts:["9 o‘nlik, 8 birlik","8 o‘nlik, 9 birlik","9 yuzlik, 8 birlik","9 birlik, 8 o‘nlik"],correct:0,ru:"Какая запись означает 9 десятков и 8 единиц?",ro:["9 десятков, 8 единиц","8 десятков, 9 единиц","9 сотен, 8 единиц","9 единиц, 8 десятков"]},
 {subject:2,points:2.6,q:"Jismoniy tarbiya darsida 17 nafar o‘g‘il bola safga tizildi. Qizlar ulardan 8 nafarga kam. Safga jami necha nafar o‘quvchi tizilgan?",opts:["25 nafar","26 nafar","27 nafar","34 nafar"],correct:1,ru:"На уроке физкультуры построились 17 мальчиков. Девочек на 8 меньше. Сколько всего учеников построилось?",ro:["25","26","27","34"]},
 {subject:2,points:2.6,q:"O‘quvchilar ekskursiyaga beshta avtobusda borishdi. Har bir avtobusda 30 nafardan o‘quvchi bo‘lgan. Ekskursiyaga jami necha nafar o‘quvchi borgan?",opts:["120 nafar","130 nafar","150 nafar","180 nafar"],correct:2,ru:"Ученики отправились на экскурсию на пяти автобусах. В каждом автобусе было по 30 учеников. Сколько всего учеников поехало?",ro:["120","130","150","180"]}
 ];
@@ -821,7 +821,7 @@ async function finishExam(){
   selectedStudent+" | "+selectedClass;
 
  document.getElementById("totalScore").textContent=
-  total.toFixed(1).replace(".",",")+" / 50,6";
+  total.toFixed(1).replace(".",",")+" / 50,0";
 
  scores.forEach((s,i)=>{
   document.getElementById("score"+i).textContent=
