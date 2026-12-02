@@ -519,27 +519,39 @@ let answers={};
 let examQuestions=[];
 let current=0;
 
-/* Har bir urinishda savollar va javob variantlarini aralashtirish.
-   Variantlar tartibi o‘zgarsa ham to‘g‘ri javob indeksi birga ko‘chadi. */
+/* Faqat MATEMATIKA savollari va variantlarini aralashtirish.
+   Ona tili va O‘qish savollari hamda variantlari o‘z holicha qoladi. */
 function shuffleQuestions(source){
- const shuffled=source.map(q=>{
-  const order=[0,1,2,3];
-  for(let i=order.length-1;i>0;i--){
-   const j=Math.floor(Math.random()*(i+1));
-   [order[i],order[j]]=[order[j],order[i]];
+ const result=source.map(q=>({...q}));
+ const mathIndexes=[];
+ const mathQuestions=[];
+
+ source.forEach((q,index)=>{
+  if(q.subject===2){
+   mathIndexes.push(index);
+   const order=[0,1,2,3];
+   for(let i=order.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [order[i],order[j]]=[order[j],order[i]];
+   }
+   mathQuestions.push({
+    ...q,
+    opts:order.map(i=>q.opts[i]),
+    ro:q.ro?order.map(i=>q.ro[i]):q.ro,
+    correct:order.indexOf(q.correct)
+   });
   }
-  return {
-   ...q,
-   opts:order.map(i=>q.opts[i]),
-   ro:q.ro?order.map(i=>q.ro[i]):q.ro,
-   correct:order.indexOf(q.correct)
-  };
  });
- for(let i=shuffled.length-1;i>0;i--){
+
+ // Matematika savollarini faqat matematika uchun ajratilgan o‘rinlarda aralashtiramiz.
+ for(let i=mathQuestions.length-1;i>0;i--){
   const j=Math.floor(Math.random()*(i+1));
-  [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+  [mathQuestions[i],mathQuestions[j]]=[mathQuestions[j],mathQuestions[i]];
  }
- return shuffled;
+ mathIndexes.forEach((index,i)=>{
+  result[index]=mathQuestions[i];
+ });
+ return result;
 }
 let time=3600;
 let timerInterval=null;
