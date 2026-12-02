@@ -502,21 +502,45 @@ const questions=[
 {subject:1,points:2.6,q:"Matnning sarlavhasi odatda nimani bildiradi?",opts:["Matn mavzusini","Muallif yoshini","Kitob narxini","Sahifa rangini"],correct:0,ru:"Что обычно обозначает заголовок текста?",ro:["Тему текста","Возраст автора","Цену книги","Цвет страницы"]},
 
 /* MATEMATIKA: 3 ta 0.9, 3 ta 1.5, 4 ta 2.6 */
-{subject:2,points:.9,q:"7 + 5 = ?",opts:["11","12","13","10"],correct:1,ru:"7 + 5 = ?",ro:["11","12","13","10"]},
-{subject:2,points:.9,q:"15 − 6 = ?",opts:["8","9","10","7"],correct:1,ru:"15 − 6 = ?",ro:["8","9","10","7"]},
-{subject:2,points:.9,q:"Qaysi son eng katta?",opts:["24","42","34","14"],correct:1,ru:"Какое число самое большое?",ro:["24","42","34","14"]},
-{subject:2,points:1.5,q:"6 × 3 = ?",opts:["18","16","21","12"],correct:0,ru:"6 × 3 = ?",ro:["18","16","21","12"]},
-{subject:2,points:1.5,q:"Bir haftada necha kun bor?",opts:["5","6","7","8"],correct:2,ru:"Сколько дней в одной неделе?",ro:["5","6","7","8"]},
-{subject:2,points:1.5,q:"36 sonida nechta o‘nlik bor?",opts:["2","3","4","6"],correct:1,ru:"Сколько десятков в числе 36?",ro:["2","3","4","6"]},
-{subject:2,points:2.6,q:"Ali 12 ta olma oldi. 5 tasini ukasiga berdi. Unda nechta olma qoldi?",opts:["6","7","8","9"],correct:1,ru:"Али купил 12 яблок и отдал 5 брату. Сколько яблок осталось?",ro:["6","7","8","9"]},
-{subject:2,points:2.6,q:"3 ta qutining har birida 4 tadan qalam bor. Jami nechta qalam bor?",opts:["7","10","12","14"],correct:2,ru:"В 3 коробках по 4 карандаша. Сколько всего карандашей?",ro:["7","10","12","14"]},
-{subject:2,points:2.6,q:"50 dan 18 ni ayirsak, necha qoladi?",opts:["22","32","28","38"],correct:1,ru:"Сколько будет 50 − 18?",ro:["22","32","28","38"]},
-{subject:2,points:2.6,q:"Soat 3:00 bo‘lsa, 2 soatdan keyin soat nechchi bo‘ladi?",opts:["4:00","5:00","6:00","7:00"],correct:1,ru:"Если сейчас 3:00, сколько будет через 2 часа?",ro:["4:00","5:00","6:00","7:00"]}
+{subject:2,points:.9,q:"Hisoblang: 35 + (19 − 5) = ?",opts:["52","59","49","45"],correct:2,ru:"Вычислите: 35 + (19 − 5) = ?",ro:["52","59","49","45"]},
+{subject:2,points:.9,q:"Ustun ko‘rinishida hisoblang: 65 − 19 = ?",opts:["46","26","48","32"],correct:0,ru:"Вычислите: 65 − 19 = ?",ro:["46","26","48","32"]},
+{subject:2,points:.9,q:"Tenglamani yeching: x + 17 = 15 + 16",opts:["15","24","31","14"],correct:3,ru:"Решите уравнение: x + 17 = 15 + 16",ro:["15","24","31","14"]},
+{subject:2,points:1.5,q:"Tenglamani yeching: x + 45 + 17 = 90",opts:["18","28","82","38"],correct:1,ru:"Решите уравнение: x + 45 + 17 = 90",ro:["18","28","82","38"]},
+{subject:2,points:1.5,q:"Hisoblang va taqqoslang: 297 + 208  ____  907 − 452",opts:["<","=",">","Taqqoslab bo‘lmaydi"],correct:2,ru:"Вычислите и сравните: 297 + 208  ____  907 − 452",ro:["<","=",">","Нельзя сравнить"]},
+{subject:2,points:1.5,q:"Santimetrda ifodalang: 1 m 7 dm 8 cm = ?",opts:["178 cm","108 cm","170 cm","187 cm"],correct:0,ru:"Выразите в сантиметрах: 1 м 7 дм 8 см = ?",ro:["178 см","108 см","170 см","187 см"]},
+{subject:2,points:2.6,q:"273, 265 va 228 sonlar yig‘indisini toping.",opts:["766","866","666","676"],correct:0,ru:"Найдите сумму чисел 273, 265 и 228.",ro:["766","866","666","676"]},
+{subject:2,points:2.6,q:"Quyidagi yozuvlardan qaysi biri 9 ta o‘nlik va 8 ta birlikni bildiradi?",opts:["9 o‘nlik, 8 birlik","8 o‘nlik, 9 birlik","9 yuzlik, 8 birlik","9 birlik, 8 o‘nlik"],correct:0,ru:"Какая запись означает 9 десятков и 8 единиц?",ro:["9 десятков, 8 единиц","8 десятков, 9 единиц","9 сотен, 8 единиц","9 единиц, 8 десятков"]},
+{subject:2,points:2.6,q:"Jismoniy tarbiya darsida 17 nafar o‘g‘il bola safga tizildi. Qizlar ulardan 8 nafarga kam. Safga jami necha nafar o‘quvchi tizilgan?",opts:["25 nafar","26 nafar","27 nafar","34 nafar"],correct:1,ru:"На уроке физкультуры построились 17 мальчиков. Девочек на 8 меньше. Сколько всего учеников построилось?",ro:["25","26","27","34"]},
+{subject:2,points:2.6,q:"O‘quvchilar ekskursiyaga beshta avtobusda borishdi. Har bir avtobusda 30 nafardan o‘quvchi bo‘lgan. Ekskursiyaga jami necha nafar o‘quvchi borgan?",opts:["120 nafar","130 nafar","150 nafar","180 nafar"],correct:2,ru:"Ученики отправились на экскурсию на пяти автобусах. В каждом автобусе было по 30 учеников. Сколько всего учеников поехало?",ro:["120","130","150","180"]}
 ];
 
 /* TEST HOLATI */
 let answers={};
+let examQuestions=[];
 let current=0;
+
+/* Har bir urinishda savollar va javob variantlarini aralashtirish.
+   Variantlar tartibi o‘zgarsa ham to‘g‘ri javob indeksi birga ko‘chadi. */
+function shuffleQuestions(source){
+ const shuffled=source.map(q=>{
+  const order=[0,1,2,3];
+  for(let i=order.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [order[i],order[j]]=[order[j],order[i]];
+  }
+  return {
+   ...q,
+   opts:order.map(i=>q.opts[i]),
+   ro:q.ro?order.map(i=>q.ro[i]):q.ro,
+   correct:order.indexOf(q.correct)
+  };
+ });
+ for(let i=shuffled.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+ }
+ return shuffled;
+}
 let time=3600;
 let timerInterval=null;
 let finished=false;
@@ -672,6 +696,7 @@ function startExam(){
 
  selectedStudent=name;
  selectedClass=group;
+ examQuestions=shuffleQuestions(questions);
  answers={};
  current=0;
  time=3600;
@@ -707,18 +732,18 @@ function startExam(){
 
 /* Savolni ko‘rsatish */
 function render(){
- const q=questions[current];
+ const q=examQuestions[current];
  const t=translations[lang];
  const subject=t.subject[q.subject];
  const title=lang==="ru"&&q.ru?q.ru:q.q;
  const options=lang==="ru"&&q.ro?q.ro:q.opts;
 
  document.getElementById("progress").style.width=
-  ((current+1)/questions.length*100)+"%";
+  ((current+1)/examQuestions.length*100)+"%";
 
  let html=`
   <div class="subject-label">${subject}</div>
-  <p class="small">${current+1} ${t.of} ${questions.length} ${t.questionLabel.toLowerCase()}</p>
+  <p class="small">${current+1} ${t.of} ${examQuestions.length} ${t.questionLabel.toLowerCase()}</p>
   <h3 class="question-title">${escapeHTML(title)}</h3>
   <div class="answers">`;
 
@@ -734,7 +759,7 @@ function render(){
  document.getElementById("questionArea").innerHTML=html;
  document.getElementById("prevBtn").disabled=current===0;
  document.getElementById("nextBtn").textContent=
-  current===questions.length-1?t.finish:t.next;
+  current===examQuestions.length-1?t.finish:t.next;
 }
 
 function chooseAnswer(index){
@@ -743,11 +768,11 @@ function chooseAnswer(index){
 }
 
 function move(direction){
- if(direction===1&&current===questions.length-1){
+ if(direction===1&&current===examQuestions.length-1){
   confirmFinish();
   return;
  }
- current=Math.max(0,Math.min(questions.length-1,current+direction));
+ current=Math.max(0,Math.min(examQuestions.length-1,current+direction));
  render();
 }
 
@@ -767,7 +792,7 @@ async function finishExam(){
  let scores=[0,0,0];
  let correct=0;
 
- questions.forEach((q,i)=>{
+ examQuestions.forEach((q,i)=>{
   if(answers[i]===q.correct){
    scores[q.subject]+=q.points;
    correct++;
