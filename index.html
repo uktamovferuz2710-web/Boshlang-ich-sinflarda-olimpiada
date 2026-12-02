@@ -359,7 +359,13 @@ footer{
 
 <footer>© 2026 Bilim Olimpiadasi | 2-sinf</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+/* SUPABASE ULASH — faqat natijalarni umumiy bazada saqlash uchun */
+const SUPABASE_URL = "https://rbxedyjpqecvsstckhot.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_sOLBr8KwS8gSCtr9QNyrmQ_VMHIy-bv";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
 /* TIL */
 let lang="uz";
 
@@ -522,22 +528,73 @@ function getResults(){
  catch(e){return []}
 }
 
+/* Umumiy natijalarni Supabase'dan yuklash */
+async function loadResultsFromSupabase(){
+ try{
+  const {data,error}=await supabaseClient
+   .from("olimpiada_results")
+   .select("student_name,student_class,ona_tili,oqish,matematika,total_score,created_at");
+  if(error)throw error;
+
+  const results=(data||[]).map(x=>({
+   name:x.student_name,
+   group:x.student_class,
+   scores:[
+    Number(x.ona_tili||0),
+    Number(x.oqish||0),
+    Number(x.matematika||0)
+   ],
+   total:Number(x.total_score||0),
+   date:x.created_at
+  }));
+  localStorage.setItem("olimpiada_results",JSON.stringify(results));
+  renderRankings();
+ }catch(error){
+  console.error("Supabase natijalarini yuklashda xato:",error);
+  renderRankings();
+ }
+}
+
 /* Natijani saqlash: bir o‘quvchi qayta topshirsa, eski natijasi yangilanadi */
-function saveStudentResult(name,group,scores,total){
- let results=getResults();
- const key=name.trim().toLocaleLowerCase();
- results=results.filter(x=>
-  !(x.name.trim().toLocaleLowerCase()===key && x.group===group)
- );
- results.push({
-  name:name.trim(),
+async function saveStudentResult(name,group,scores,total){
+ const cleanName=name.trim();
+ const result={
+  name:cleanName,
   group:group,
   scores:scores,
   total:total,
   date:new Date().toISOString()
- });
+ };
+
+ /* Internet bo'lmasa ham natija shu qurilmada saqlanib qoladi */
+ let results=getResults();
+ const key=cleanName.toLocaleLowerCase();
+ results=results.filter(x=>
+  !(x.name.trim().toLocaleLowerCase()===key && x.group===group)
+ );
+ results.push(result);
  localStorage.setItem("olimpiada_results",JSON.stringify(results));
  renderRankings();
+
+ /* Natijani barcha qurilmalarga umumiy Supabase bazasiga yozish */
+ const {error}=await supabaseClient
+  .from("olimpiada_results")
+  .upsert({
+   student_name:cleanName,
+   student_class:group,
+   ona_tili:Number(scores[0]||0),
+   oqish:Number(scores[1]||0),
+   matematika:Number(scores[2]||0),
+   total_score:Number(total||0),
+   created_at:new Date().toISOString()
+  },{onConflict:"student_name,student_class"});
+
+ if(error){
+  console.error("Natijani Supabase'ga saqlashda xato:",error);
+  alert("Natija ushbu qurilmada saqlandi, lekin umumiy bazaga yuborilmadi. Internet yoki Supabase sozlamalarini tekshirish kerak.");
+ }else{
+  await loadResultsFromSupabase();
+ }
 }
 
 /* Sinflar reytingi */
@@ -702,7 +759,7 @@ function confirmFinish(){
  }
 }
 
-function finishExam(){
+async function finishExam(){
  if(finished)return;
  finished=true;
  clearInterval(timerInterval);
@@ -718,7 +775,7 @@ function finishExam(){
  });
 
  const total=scores.reduce((a,b)=>a+b,0);
- saveStudentResult(selectedStudent,selectedClass,scores,total);
+ await saveStudentResult(selectedStudent,selectedClass,scores,total);
 
  document.getElementById("exam").classList.add("hidden");
  document.getElementById("result").classList.remove("hidden");
@@ -750,6 +807,7 @@ function goHome(){
 
 /* Dastlabki yuklash */
 renderRankings();
+loadResultsFromSupabase();
 </script>
 
 </body>
