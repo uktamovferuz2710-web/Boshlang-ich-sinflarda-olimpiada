@@ -1,1 +1,391 @@
 
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>BO‘SHLANG‘ICH OLIMPIADA</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#172033}
+header{background:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #0000000b}
+.logo{font-size:22px;font-weight:900;color:#2458d3}
+.lang button{padding:9px 14px;border:1px solid #ddd;background:white;border-radius:8px;cursor:pointer}
+.lang button.active{background:#2458d3;color:white}
+.container{max-width:850px;margin:35px auto;padding:15px}
+.card{background:white;border-radius:17px;padding:27px;box-shadow:0 5px 25px #0000000b;margin-bottom:20px}
+h1{font-size:30px;margin-bottom:12px}
+h2{font-size:21px;margin-bottom:18px}
+p{line-height:1.7;color:#64748b}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
+.stat{background:#f3f6ff;padding:17px;border-radius:12px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#2458d3}
+.stat span{font-size:13px;color:#64748b}
+button{font-family:inherit}
+.primary{background:#2458d3;color:white;border:0;border-radius:10px;padding:14px 22px;font-weight:bold;cursor:pointer}
+.primary:hover{background:#1946b5}
+.subjects{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.subject{padding:9px 13px;background:#edf1f8;border-radius:8px;font-size:13px}
+.subject.active{background:#2458d3;color:white}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px;flex-wrap:wrap}
+.timer{font-size:19px;font-weight:bold;color:#e34b4b;background:#fff0f0;padding:10px 15px;border-radius:9px}
+.progress{height:8px;background:#e8edf5;border-radius:20px;margin:15px 0 22px;overflow:hidden}
+.progress div{height:100%;background:#2458d3;transition:.3s}
+.question-number{color:#2458d3;font-weight:bold;font-size:14px;margin-bottom:12px}
+.question{font-size:20px;font-weight:bold;line-height:1.5;margin-bottom:20px}
+.option{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid #e1e6ef;border-radius:10px;margin:10px 0;cursor:pointer;transition:.2s}
+.option:hover{border-color:#2458d3;background:#f5f8ff}
+.option.selected{border:2px solid #2458d3;background:#edf3ff}
+.option input{accent-color:#2458d3;width:17px;height:17px}
+.navigation{display:flex;justify-content:space-between;gap:10px;margin-top:25px}
+.navigation button:disabled{opacity:.35;cursor:not-allowed}
+.grid-questions{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:20px}
+.qnum{padding:11px 5px;border:1px solid #ddd;background:white;border-radius:8px;cursor:pointer}
+.qnum.answered{background:#dce9ff;border-color:#2458d3;color:#1746a5}
+.qnum.current{background:#2458d3;color:white}
+.hidden{display:none!important}
+.result{text-align:center}
+.result-number{font-size:50px;color:#2458d3;font-weight:900;margin:20px}
+.result-row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #eee}
+.warning{background:#fff7e6;padding:14px;border-radius:9px;color:#956300;margin:15px 0;font-size:14px}
+footer{text-align:center;padding:25px;color:#94a3b8;font-size:13px}
+@media(max-width:550px){
+h1{font-size:24px}
+.card{padding:19px}
+.stats{gap:7px}
+.stat{padding:12px 5px}
+.stat strong{font-size:20px}
+.question{font-size:17px}
+.grid-questions{grid-template-columns:repeat(5,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🏆 OLIMPIADA</div>
+<div class="lang">
+<button id="uzBtn" class="active" onclick="setLang('uz')">UZ</button>
+<button id="ruBtn" onclick="setLang('ru')">RU</button>
+</div>
+</header>
+
+<div class="container">
+
+<!-- BOSHLANG'ICH SAHIFA -->
+<section id="home" class="card">
+<h1 id="welcome">Boshlang‘ich sinflar olimpiadasi</h1>
+<p id="intro">Bilimingizni sinab ko‘ring va eng yaxshi natijani qo‘lga kiriting!</p>
+
+<div class="stats">
+<div class="stat"><strong>30</strong><span id="s1">Jami savol</span></div>
+<div class="stat"><strong>60</strong><span id="s2">Daqiqa</span></div>
+<div class="stat"><strong>50,6</strong><span id="s3">Maksimal ball</span></div>
+</div>
+
+<h2 id="subjectsTitle">Olimpiada fanlari</h2>
+<div class="subjects">
+<div class="subject">📚 <span id="sub1">Ona tili</span></div>
+<div class="subject">📖 <span id="sub2">O‘qish</span></div>
+<div class="subject">➗ <span id="sub3">Matematika</span></div>
+</div>
+
+<div class="warning" id="warning">
+Diqqat! Olimpiadani boshlaganingizdan so‘ng 60 daqiqalik vaqt hisoblanadi. Vaqt tugaganda natija avtomatik hisoblanadi.
+</div>
+
+<button class="primary" id="startBtn" onclick="startExam()">Olimpiadani boshlash →</button>
+</section>
+
+<!-- TEST SAHIFASI -->
+<section id="exam" class="card hidden">
+
+<div class="topline">
+<div>
+<strong id="examTitle">Olimpiada</strong>
+<p id="questionCount">1 / 30-savol</p>
+</div>
+<div class="timer" id="timer">60:00</div>
+</div>
+
+<div class="progress"><div id="progressBar" style="width:3.33%"></div></div>
+
+<div class="subjects">
+<div class="subject active" id="tab0">Ona tili</div>
+<div class="subject" id="tab1">O‘qish</div>
+<div class="subject" id="tab2">Matematika</div>
+</div>
+
+<div class="question-number" id="questionPoints">1-savol • 0,9 ball</div>
+<div class="question" id="questionText"></div>
+<div id="options"></div>
+
+<div class="navigation">
+<button class="primary" id="prevBtn" onclick="move(-1)">← <span id="prevText">Oldingi</span></button>
+<button class="primary" id="nextBtn" onclick="move(1)"><span id="nextText">Keyingi</span> →</button>
+</div>
+
+<h2 style="margin-top:30px" id="allQuestions">Savollar xaritasi</h2>
+<div class="grid-questions" id="questionGrid"></div>
+
+<div class="warning" id="finishWarning">Barcha javoblaringizni tekshirib, olimpiadani yakunlang.</div>
+<button class="primary" style="width:100%;background:#15945a" onclick="confirmFinish()" id="finishBtn">Olimpiadani yakunlash</button>
+</section>
+
+<!-- NATIJA -->
+<section id="result" class="card hidden result">
+<h1 id="resultTitle">Olimpiada yakunlandi!</h1>
+<p id="resultDesc">Sizning natijangiz:</p>
+<div class="result-number" id="totalScore">0 / 50,6</div>
+
+<div class="result-row"><span id="r1">Ona tili</span><strong id="score0">0</strong></div>
+<div class="result-row"><span id="r2">O‘qish</span><strong id="score1">0</strong></div>
+<div class="result-row"><span id="r3">Matematika</span><strong id="score2">0</strong></div>
+<div class="result-row"><span id="correctText">To‘g‘ri javoblar</span><strong id="correctCount">0 / 30</strong></div>
+<div class="result-row"><span id="wrongText">Noto‘g‘ri yoki javobsiz</span><strong id="wrongCount">0</strong></div>
+<button class="primary" style="margin-top:25px" onclick="location.reload()" id="againBtn">Bosh sahifa</button>
+</section>
+
+</div>
+
+<footer>© 2026 | BOSHLANG‘ICH OLIMPIADA</footer>
+
+<script>
+const questions = [
+
+/* ONA TILI - 10 TA */
+{subject:0,points:0.9,q:["Qaysi qatorda faqat unli harflar berilgan?","В каком ряду указаны только гласные буквы?"],a:[["A, O, I, E","Б, В, Г, Д","M, N, L, R","S, T, K, P"],["А, О, И, Е","Б, В, Г, Д","М, Н, Л, Р","С, Т, К, П"]],correct:0},
+{subject:0,points:0.9,q:["O‘zbek tilida nechta unli harf bor?","Сколько гласных букв в узбекском языке?"],a:[["4 ta","5 ta","6 ta","7 ta"],["4","5","6","7"]],correct:2},
+{subject:0,points:0.9,q:["Qaysi so‘zda 2 ta bo‘g‘in bor?","В каком слове два слога?"],a:[["Olma","Kitoblar","Maktabimiz","O‘quvchilar"],["Яблоко","Книги","Наша школа","Ученики"]],correct:0},
+{subject:0,points:1.5,q:["Qaysi qatorda ot so‘z turkumiga oid so‘zlar berilgan?","В каком ряду слова относятся к существительным?"],a:[["Chiroyli, katta","Kitob, daftar","Yugurdi, keldi","Tez, sekin"],["Красивый, большой","Книга, тетрадь","Бежал, пришёл","Быстро, медленно"]],correct:1},
+{subject:0,points:1.5,q:["«Go‘zal» so‘zining ma’nodoshini toping.","Найдите синоним слова «красивый»."],a:[["Xunuk","Chiroyli","Yomon","Kichik"],["Уродливый","Прекрасный","Плохой","Маленький"]],correct:1},
+{subject:0,points:1.5,q:["Qaysi gapda so‘roq belgisi to‘g‘ri qo‘yilgan?","В каком предложении правильно поставлен вопросительный знак?"],a:[["Bugun havo yaxshi?","Sen maktabga bordingmi?","Men kitob o‘qidim?","Quyosh chiqdi?"],["Сегодня хорошая погода?","Ты ходил в школу?","Я прочитал книгу?","Солнце взошло?"]],correct:1},
+{subject:0,points:1.5,q:["«Mehnatkash» so‘zining o‘zagini toping.","Найдите корень слова «трудолюбивый»."],a:[["Mehnat","Kash","Meh","At"],["Труд","Люб","Трудо","Вый"]],correct:0},
+{subject:0,points:2.6,q:["Qaysi gapda ega va kesim to‘g‘ri ko‘rsatilgan: «O‘quvchilar bog‘da o‘ynadilar»?","Найдите подлежащее и сказуемое: «Ученики играли в саду»."],a:[["Ega: bog‘da, kesim: o‘quvchilar","Ega: o‘quvchilar, kesim: o‘ynadilar","Ega: o‘ynadilar, kesim: bog‘da","Ega: bog‘da, kesim: o‘ynadilar"],["Подлежащее: в саду, сказуемое: ученики","Подлежащее: ученики, сказуемое: играли","Подлежащее: играли, сказуемое: в саду","Подлежащее: сад, сказуемое: играли"]],correct:1},
+{subject:0,points:2.6,q:["Qaysi qatorda barcha so‘zlar sifat hisoblanadi?","В каком ряду все слова являются прилагательными?"],a:[["Shirin, baland, oq","Yugurdi, shirin, oq","Kitob, katta, chiroyli","Tez, yozdi, baland"],["Сладкий, высокий, белый","Бежал, сладкий, белый","Книга, большой, красивый","Быстро, писал, высокий"]],correct:0},
+{subject:0,points:2.6,q:["«Bilimli bola kitob o‘qidi» gapida nechta so‘z bor?","Сколько слов в предложении «Умный ребёнок прочитал книгу»?"],a:[["2 ta","3 ta","4 ta","5 ta"],["2","3","4","5"]],correct:2},
+
+/* O'QISH - 10 TA */
+{subject:1,points:0.9,q:["Ertaklarda ko‘pincha qaysi qahramonlar uchraydi?","Какие герои часто встречаются в сказках?"],a:[["Hayvonlar va sehrli qahramonlar","Faqat olimlar","Faqat sportchilar","Faqat shifokorlar"],["Животные и волшебные герои","Только учёные","Только спортсмены","Только врачи"]],correct:0},
+{subject:1,points:0.9,q:["Kitob o‘qish insonga nima beradi?","Что даёт человеку чтение книг?"],a:[["Bilim","Faqat charchoq","Vaqtni yo‘qotish","Hech narsa"],["Знания","Только усталость","Потерю времени","Ничего"]],correct:0},
+{subject:1,points:0.9,q:["Alisher Navoiy kim bo‘lgan?","Кем был Алишер Навои?"],a:[["Shoir","Sportchi","Shifokor","Muhandis"],["Поэт","Спортсмен","Врач","Инженер"]],correct:0},
+{subject:1,points:1.5,q:["Maqolni davom ettiring: «Mehnatning tagi...»","Продолжите пословицу: «Труд в конце концов...»"],a:[["Rohat","Azob","Uyqu","O‘yin"],["Приносит радость","Приносит боль","Сон","Игра"]],correct:0},
+{subject:1,points:1.5,q:["Bahor faslida tabiatda qanday o‘zgarish yuz beradi?","Что происходит в природе весной?"],a:[["Qor ko‘payadi","Daraxtlar gullaydi","Barglar to‘kiladi","Suvlar muzlaydi"],["Становится больше снега","Деревья цветут","Листья опадают","Вода замерзает"]],correct:1},
+{subject:1,points:1.5,q:["«Zumrad va Qimmat» asarida Zumrad qanday qiz?","Какая девочка Жумрад в сказке «Жумрад и Киммат»?"],a:[["Mehnatkash va odobli","Dangasa","Yolg‘onchi","Qo‘pol"],["Трудолюбивая и воспитанная","Ленивая","Лгунья","Грубая"]],correct:0},
+{subject:1,points:1.5,q:["Matnning asosiy g‘oyasi nimani anglatadi?","Что выражает основная мысль текста?"],a:[["Asarning asosiy mazmunini","Faqat muallif ismini","Faqat sahifalar sonini","Faqat rasmlarni"],["Главный смысл произведения","Только имя автора","Только количество страниц","Только картинки"]],correct:0},
+{subject:1,points:2.6,q:["«Birlik bor joyda tiriklik bor» maqolining ma’nosi nima?","Что означает пословица «В единстве сила»?"],a:[["Birgalikda ish qilish muhim","Yolg‘iz ishlash yaxshi","Do‘st kerak emas","Faqat kuch muhim"],["Важно действовать сообща","Лучше работать одному","Друзья не нужны","Важна только сила"]],correct:0},
+{subject:1,points:2.6,q:["Hikoya qahramonining xatti-harakatiga baho berishda nimaga e’tibor beriladi?","На что обращают внимание, оценивая поступок героя рассказа?"],a:[["Uning ismi va yoshi","Uning qilgan ishlari va sabablari","Kitobning rangi","Sahifalar soni"],["На его имя и возраст","На его поступки и причины","На цвет книги","На количество страниц"]],correct:1},
+{subject:1,points:2.6,q:["Matnni diqqat bilan o‘qib, xulosa chiqarish nima uchun kerak?","Зачем внимательно читать текст и делать выводы?"],a:[["Mazmunni tushunish uchun","Tezroq tugatish uchun","Rasmlarni sanash uchun","Faqat so‘zlarni yodlash uchun"],["Чтобы понять содержание","Чтобы быстрее закончить","Чтобы считать картинки","Чтобы запомнить только слова"]],correct:0},
+
+/* MATEMATIKA - 10 TA */
+{subject:2,points:0.9,q:["25 + 17 = ?","25 + 17 = ?"],a:[["32","42","41","43"],["32","42","41","43"]],correct:1},
+{subject:2,points:0.9,q:["80 - 35 = ?","80 - 35 = ?"],a:[["45","55","35","50"],["45","55","35","50"]],correct:0},
+{subject:2,points:0.9,q:["7 × 8 = ?","7 × 8 = ?"],a:[["54","56","64","48"],["54","56","64","48"]],correct:1},
+{subject:2,points:1.5,q:["144 : 12 = ?","144 : 12 = ?"],a:[["10","11","12","13"],["10","11","12","13"]],correct:2},
+{subject:2,points:1.5,q:["Bir sonning yarmi 18 ga teng. Shu sonni toping.","Половина числа равна 18. Найдите это число."],a:[["9","36","27","42"],["9","36","27","42"]],correct:1},
+{subject:2,points:1.5,q:["To‘g‘ri to‘rtburchakning bo‘yi 8 sm, eni 5 sm. Perimetrini toping.","Длина прямоугольника 8 см, ширина 5 см. Найдите периметр."],a:[["13 sm","26 sm","40 sm","20 sm"],["13 см","26 см","40 см","20 см"]],correct:1},
+{subject:2,points:2.6,q:["3 ta daftar 6000 so‘m turadi. 7 ta daftar qancha turadi?","3 тетради стоят 6000 сумов. Сколько стоят 7 тетрадей?"],a:[["12000","14000","16000","18000"],["12000","14000","16000","18000"]],correct:1},
+{subject:2,points:2.6,q:["Ketma-ketlikni davom ettiring: 2, 6, 18, 54, ...","Продолжите последовательность: 2, 6, 18, 54, ..."],a:[["108","162","154","216"],["108","162","154","216"]],correct:1},
+{subject:2,points:2.6,q:["Bir son 4 ga ko‘paytirilib, 12 qo‘shilganda 40 hosil bo‘ldi. Sonni toping.","Число умножили на 4 и прибавили 12. Получилось 40. Найдите число."],a:[["5","6","7","8"],["5","6","7","8"]],correct:1},
+{subject:2,points:2.6,q:["Bir bog‘da 24 ta olma daraxti bor. Nok daraxtlari ulardan 3 marta kam. Bog‘da jami nechta daraxt bor?","В саду 24 яблони. Грушевых деревьев в 3 раза меньше. Сколько всего деревьев?"],a:[["27","30","32","36"],["27","30","32","36"]],correct:1}
+];
+
+let lang='uz';
+let current=0;
+let answers=Array(30).fill(null);
+let time=3600;
+let timerInterval=null;
+let finished=false;
+
+const translations={
+uz:{
+welcome:"Boshlang‘ich sinflar olimpiadasi",
+intro:"Bilimingizni sinab ko‘ring va eng yaxshi natijani qo‘lga kiriting!",
+s1:"Jami savol",s2:"Daqiqa",s3:"Maksimal ball",
+subjects:"Olimpiada fanlari",
+warning:"Diqqat! Olimpiadani boshlaganingizdan so‘ng 60 daqiqalik vaqt hisoblanadi. Vaqt tugaganda natija avtomatik hisoblanadi.",
+start:"Olimpiadani boshlash →",exam:"Olimpiada",
+prev:"Oldingi",next:"Keyingi",all:"Savollar xaritasi",
+finish:"Olimpiadani yakunlash",
+finishWarning:"Barcha javoblaringizni tekshirib, olimpiadani yakunlang.",
+result:"Olimpiada yakunlandi!",desc:"Sizning natijangiz:",
+correct:"To‘g‘ri javoblar",wrong:"Noto‘g‘ri yoki javobsiz",
+again:"Bosh sahifa",confirm:"Olimpiadani yakunlashni xohlaysizmi?",
+subjectsNames:["Ona tili","O‘qish","Matematika"],
+question:"-savol",points:"ball"
+},
+ru:{
+welcome:"Олимпиада для начальных классов",
+intro:"Проверьте свои знания и добейтесь отличного результата!",
+s1:"Всего вопросов",s2:"Минут",s3:"Максимум баллов",
+subjects:"Предметы олимпиады",
+warning:"Внимание! После начала олимпиады запускается таймер на 60 минут. По окончании времени результат будет рассчитан автоматически.",
+start:"Начать олимпиаду →",exam:"Олимпиада",
+prev:"Назад",next:"Далее",all:"Список вопросов",
+finish:"Завершить олимпиаду",
+finishWarning:"Проверьте ответы и завершите олимпиаду.",
+result:"Олимпиада завершена!",desc:"Ваш результат:",
+correct:"Правильные ответы",wrong:"Неправильные или без ответа",
+again:"На главную",confirm:"Вы хотите завершить олимпиаду?",
+subjectsNames:["Родной язык","Чтение","Математика"],
+question:"-вопрос",points:"балла"
+}
+};
+
+function setLang(l){
+lang=l;
+document.getElementById('uzBtn').classList.toggle('active',l==='uz');
+document.getElementById('ruBtn').classList.toggle('active',l==='ru');
+let t=translations[l];
+
+document.getElementById('welcome').textContent=t.welcome;
+document.getElementById('intro').textContent=t.intro;
+document.getElementById('s1').textContent=t.s1;
+document.getElementById('s2').textContent=t.s2;
+document.getElementById('s3').textContent=t.s3;
+document.getElementById('subjectsTitle').textContent=t.subjects;
+document.getElementById('warning').textContent=t.warning;
+document.getElementById('startBtn').textContent=t.start;
+document.getElementById('examTitle').textContent=t.exam;
+document.getElementById('prevText').textContent=t.prev;
+document.getElementById('nextText').textContent=t.next;
+document.getElementById('allQuestions').textContent=t.all;
+document.getElementById('finishBtn').textContent=t.finish;
+document.getElementById('finishWarning').textContent=t.finishWarning;
+document.getElementById('resultTitle').textContent=t.result;
+document.getElementById('resultDesc').textContent=t.desc;
+document.getElementById('correctText').textContent=t.correct;
+document.getElementById('wrongText').textContent=t.wrong;
+document.getElementById('againBtn').textContent=t.again;
+document.getElementById('sub1').textContent=t.subjectsNames[0];
+document.getElementById('sub2').textContent=t.subjectsNames[1];
+document.getElementById('sub3').textContent=t.subjectsNames[2];
+document.getElementById('r1').textContent=t.subjectsNames[0];
+document.getElementById('r2').textContent=t.subjectsNames[1];
+document.getElementById('r3').textContent=t.subjectsNames[2];
+
+if(!document.getElementById('exam').classList.contains('hidden'))render();
+}
+
+function startExam(){
+document.getElementById('home').classList.add('hidden');
+document.getElementById('exam').classList.remove('hidden');
+render();
+timerInterval=setInterval(()=>{
+if(finished)return;
+time--;
+let m=Math.floor(time/60);
+let s=time%60;
+document.getElementById('timer').textContent=
+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+if(time<=300)document.getElementById('timer').style.color='#e00000';
+if(time<=0)finishExam();
+},1000);
+}
+
+function render(){
+let q=questions[current];
+let t=translations[lang];
+
+document.getElementById('questionCount').textContent=
+(current+1)+' / 30 '+t.question;
+
+document.getElementById('questionPoints').textContent=
+(current+1)+t.question+' • '+q.points.toFixed(1).replace('.',',')+' '+t.points;
+
+document.getElementById('questionText').textContent=q.q[lang==='uz'?0:1];
+
+document.getElementById('progressBar').style.width=
+((current+1)/30*100)+'%';
+
+for(let i=0;i<3;i++){
+document.getElementById('tab'+i).classList.toggle('active',q.subject===i);
+}
+
+let options=document.getElementById('options');
+options.innerHTML='';
+
+q.a[lang==='uz'?0:1].forEach((answer,i)=>{
+let label=document.createElement('label');
+label.className='option'+(answers[current]===i?' selected':'');
+let input=document.createElement('input');
+input.type='radio';
+input.name='answer';
+input.checked=answers[current]===i;
+input.addEventListener('change',()=>{
+answers[current]=i;
+render();
+});
+let text=document.createElement('span');
+text.textContent=String.fromCharCode(65+i)+'. '+answer;
+label.append(input,text);
+options.appendChild(label);
+});
+
+document.getElementById('prevBtn').disabled=current===0;
+document.getElementById('nextBtn').disabled=current===29;
+
+let grid=document.getElementById('questionGrid');
+grid.innerHTML='';
+questions.forEach((item,i)=>{
+let b=document.createElement('button');
+b.className='qnum';
+if(answers[i]!==null)b.classList.add('answered');
+if(i===current)b.classList.add('current');
+b.textContent=i+1;
+b.onclick=()=>{current=i;render()};
+grid.appendChild(b);
+});
+
+}
+
+function move(d){
+current=Math.max(0,Math.min(29,current+d));
+render();
+}
+
+function confirmFinish(){
+if(confirm(translations[lang].confirm)){
+finishExam();
+}
+}
+
+function finishExam(){
+if(finished)return;
+finished=true;
+clearInterval(timerInterval);
+
+let scores=[0,0,0];
+let correct=0;
+
+questions.forEach((q,i)=>{
+if(answers[i]===q.correct){
+scores[q.subject]+=q.points;
+correct++;
+}
+});
+
+let total=scores.reduce((a,b)=>a+b,0);
+
+document.getElementById('exam').classList.add('hidden');
+document.getElementById('result').classList.remove('hidden');
+
+document.getElementById('totalScore').textContent=
+total.toFixed(1).replace('.',',')+' / 50,6';
+
+scores.forEach((s,i)=>{
+document.getElementById('score'+i).textContent=
+s.toFixed(1).replace('.',',')+' ball';
+});
+
+document.getElementById('correctCount').textContent=correct+' / 30';
+document.getElementById('wrongCount').textContent=30-correct;
+window.scrollTo(0,0);
+}
+
+setLang('uz');
+</script>
+</body>
+</html>
+
