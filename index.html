@@ -280,6 +280,8 @@ footer{
     <option value="2-E">2-E</option>
     <option value="2-F">2-F</option>
     <option value="2-G">2-G</option>
+    <option value="2-M">2-M</option>
+    <option value="2-V">2-V</option>
    </select>
   </div>
   <button class="primary start-button" id="startBtn" onclick="startExam()">
@@ -303,6 +305,8 @@ footer{
    <button onclick="showClassRanking('2-E',this)">2-E</button>
    <button onclick="showClassRanking('2-F',this)">2-F</button>
    <button onclick="showClassRanking('2-G',this)">2-G</button>
+   <button onclick="showClassRanking('2-M',this)">2-M</button>
+   <button onclick="showClassRanking('2-V',this)">2-V</button>
   </div>
   <div id="studentRanking">Sinfni tanlang.</div>
  </div>
@@ -648,7 +652,7 @@ async function saveStudentResult(name,group,scores,total){
 /* Sinflar reytingi */
 function renderRankings(){
  const results=getResults();
- const groups=["2-A","2-B","2-D","2-E","2-F","2-G"];
+ const groups=["2-A","2-B","2-D","2-E","2-F","2-G","2-M","2-V"];
 
  let ranking=groups.map(group=>{
   const students=results.filter(x=>x.group===group);
