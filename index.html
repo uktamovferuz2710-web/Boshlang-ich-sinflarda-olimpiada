@@ -523,39 +523,22 @@ let answers={};
 let examQuestions=[];
 let current=0;
 
-/* Faqat MATEMATIKA savollari va variantlarini aralashtirish.
-   Ona tili va O‘qish savollari hamda variantlari o‘z holicha qoladi. */
+/* Har bir savolning javob variantlarini aralashtirish.
+   To‘g‘ri javob matni o‘zgarmaydi; UZ va RU variantlari birga ko‘chadi. */
 function shuffleQuestions(source){
- const result=source.map(q=>({...q}));
- const mathIndexes=[];
- const mathQuestions=[];
-
- source.forEach((q,index)=>{
-  if(q.subject===2){
-   mathIndexes.push(index);
-   const order=[0,1,2,3];
-   for(let i=order.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [order[i],order[j]]=[order[j],order[i]];
-   }
-   mathQuestions.push({
-    ...q,
-    opts:order.map(i=>q.opts[i]),
-    ro:q.ro?order.map(i=>q.ro[i]):q.ro,
-    correct:order.indexOf(q.correct)
-   });
+ return source.map(q=>{
+  const order=[0,1,2,3];
+  for(let i=order.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [order[i],order[j]]=[order[j],order[i]];
   }
+  return {
+   ...q,
+   opts:order.map(i=>q.opts[i]),
+   ro:q.ro?order.map(i=>q.ro[i]):q.ro,
+   correct:order.indexOf(q.correct)
+  };
  });
-
- // Matematika savollarini faqat matematika uchun ajratilgan o‘rinlarda aralashtiramiz.
- for(let i=mathQuestions.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [mathQuestions[i],mathQuestions[j]]=[mathQuestions[j],mathQuestions[i]];
- }
- mathIndexes.forEach((index,i)=>{
-  result[index]=mathQuestions[i];
- });
- return result;
 }
 let time=3600;
 let timerInterval=null;
