@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f4f7ff">
-<title>Bilim Olimpiadasi | 3-sinf</title>
+<title>Bilim Olimpiadasi | 4-sinf</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -262,7 +262,7 @@ footer{
 <!-- BOSH SAHIFA -->
 <section id="home">
  <div class="panel hero">
-  <h1 id="heroTitle">3-sinflar olimpiadasiga xush kelibsiz!</h1>
+  <h1 id="heroTitle">4-sinflar olimpiadasiga xush kelibsiz!</h1>
   <p id="heroText">
    Bilimingizni sinab ko‘ring. 30 ta savol, 3 ta fan va 60 daqiqa vaqt.
   </p>
@@ -274,14 +274,14 @@ footer{
    <input id="studentName" placeholder="Ism va familiyangizni kiriting">
    <select id="studentClass">
     <option value="">Sinfingizni tanlang</option>
-    <option value="3-A">3-A</option>
-    <option value="3-B">3-B</option>
-    <option value="3-D">3-D</option>
-    <option value="3-E">3-E</option>
-    <option value="3-F">3-F</option>
-    <option value="3-G">3-G</option>
-    <option value="3-M">3-M</option>
-    <option value="3-V">3-V</option>
+    <option value="4-A">4-A</option>
+    <option value="4-B">4-B</option>
+    <option value="4-D">4-D</option>
+    <option value="4-E">4-E</option>
+    <option value="4-F">4-F</option>
+    <option value="4-G">4-G</option>
+    <option value="4-M">4-M</option>
+    <option value="4-V">4-V</option>
    </select>
   </div>
   <button class="primary start-button" id="startBtn" onclick="startExam()">
@@ -299,14 +299,14 @@ footer{
   <h2 id="studentRankTitle">🥇 O‘quvchilar reytingi</h2>
   <p class="small" id="studentRankInfo">O‘quvchilar reytingini ko‘rish uchun sinfni tanlang.</p>
   <div class="rank-tabs">
-   <button onclick="showClassRanking('3-A',this)">3-A</button>
-   <button onclick="showClassRanking('3-B',this)">3-B</button>
-   <button onclick="showClassRanking('3-D',this)">3-D</button>
-   <button onclick="showClassRanking('3-E',this)">3-E</button>
-   <button onclick="showClassRanking('3-F',this)">3-F</button>
-   <button onclick="showClassRanking('3-G',this)">3-G</button>
-   <button onclick="showClassRanking('3-M',this)">3-M</button>
-   <button onclick="showClassRanking('3-V',this)">3-V</button>
+   <button onclick="showClassRanking('4-A',this)">4-A</button>
+   <button onclick="showClassRanking('4-B',this)">4-B</button>
+   <button onclick="showClassRanking('4-D',this)">4-D</button>
+   <button onclick="showClassRanking('4-E',this)">4-E</button>
+   <button onclick="showClassRanking('4-F',this)">4-F</button>
+   <button onclick="showClassRanking('4-G',this)">4-G</button>
+   <button onclick="showClassRanking('4-M',this)">4-M</button>
+   <button onclick="showClassRanking('4-V',this)">4-V</button>
   </div>
   <div id="studentRanking">Sinfni tanlang.</div>
  </div>
@@ -361,7 +361,7 @@ footer{
 
 </main>
 
-<footer>© 2026 Bilim Olimpiadasi | 3-sinf</footer>
+<footer>© 2026 Bilim Olimpiadasi | 4-sinf</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -375,7 +375,7 @@ let lang="uz";
 
 const translations={
  uz:{
-  heroTitle:"3-sinflar olimpiadasiga xush kelibsiz!",
+  heroTitle:"4-sinflar olimpiadasiga xush kelibsiz!",
   heroText:"Bilimingizni sinab ko‘ring. 30 ta savol, 3 ta fan va 60 daqiqa vaqt.",
   studentTitle:"👨‍🎓 O‘quvchi ma'lumotlari",
   namePlaceholder:"Ism va familiyangizni kiriting",
@@ -410,7 +410,7 @@ const translations={
   questionLabel:"Savol"
  },
  ru:{
-  heroTitle:"Добро пожаловать на олимпиаду для 3-х классов!",
+  heroTitle:"Добро пожаловать на олимпиаду для 4-х классов!",
   heroText:"Проверьте свои знания. 30 вопросов, 3 предмета и 60 минут.",
   studentTitle:"👨‍🎓 Данные ученика",
   namePlaceholder:"Введите имя и фамилию",
@@ -623,7 +623,7 @@ async function saveStudentResult(name,group,scores,total){
 /* Sinflar reytingi */
 function renderRankings(){
  const results=getResults();
- const groups=["3-A","3-B","3-D","3-E","3-F","3-G","3-M","3-V"];
+ const groups=["4-A","4-B","4-D","4-E","4-F","4-G","4-M","4-V"];
 
  let ranking=groups.map(group=>{
   const students=results.filter(x=>x.group===group);
