@@ -19,32 +19,18 @@ body{
 button,input,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-
-/* Kitoblar animatsiyasi */
 .floating-books{
- position:fixed;
- inset:0;
- pointer-events:none;
- overflow:hidden;
- z-index:0;
+ position:fixed;inset:0;pointer-events:none;
+ overflow:hidden;z-index:0;
 }
 .book{
- position:absolute;
- display:flex;
- flex-direction:column;
- align-items:center;
- gap:5px;
- font-size:42px;
- opacity:.17;
- animation:bookFloat 9s ease-in-out infinite;
+ position:absolute;display:flex;flex-direction:column;
+ align-items:center;gap:5px;font-size:42px;
+ opacity:.17;animation:bookFloat 9s ease-in-out infinite;
 }
 .book span{
- font-size:11px;
- font-weight:bold;
- color:#2458d3;
- background:#fff;
- padding:4px 7px;
- border-radius:8px;
+ font-size:11px;font-weight:bold;color:#2458d3;
+ background:#fff;padding:4px 7px;border-radius:8px;
 }
 .book:nth-child(1){left:2%;top:18%;animation-delay:0s}
 .book:nth-child(2){right:2%;top:28%;animation-delay:2s}
@@ -54,40 +40,26 @@ button{cursor:pointer}
  0%,100%{transform:translateY(0) rotate(-10deg)}
  50%{transform:translateY(-28px) rotate(10deg)}
 }
-
-/* Asosiy dizayn */
 header{
- position:relative;
- z-index:2;
- background:white;
- padding:18px 5%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:15px;
+ position:relative;z-index:2;background:white;
+ padding:18px 5%;display:flex;align-items:center;
+ justify-content:space-between;gap:15px;
  box-shadow:0 3px 15px #0000000a;
 }
 .logo{font-size:21px;font-weight:800;color:#2458d3}
 .langs{display:flex;gap:7px}
 .langs button{
- border:1px solid #dbe3f0;
- background:white;
- padding:8px 12px;
- border-radius:8px;
+ border:1px solid #dbe3f0;background:white;
+ padding:8px 12px;border-radius:8px;
 }
 .langs button.active{background:#2458d3;color:white}
 main{
- position:relative;
- z-index:1;
- width:min(950px,94%);
- margin:30px auto;
+ position:relative;z-index:1;
+ width:min(950px,94%);margin:30px auto;
 }
 .panel{
- background:white;
- border-radius:18px;
- padding:25px;
- margin-bottom:22px;
- box-shadow:0 7px 25px #203b6810;
+ background:white;border-radius:18px;padding:25px;
+ margin-bottom:22px;box-shadow:0 7px 25px #203b6810;
 }
 .hero{text-align:center;padding:35px 25px}
 .hero h1{font-size:30px;color:#2458d3;margin-bottom:12px}
@@ -95,38 +67,24 @@ main{
 h2{font-size:21px;margin-bottom:16px}
 .registration{display:grid;gap:12px;margin:20px 0}
 .registration input,.registration select{
- width:100%;
- padding:14px;
- border:1px solid #dce3ef;
- border-radius:10px;
- font-size:15px;
- background:white;
+ width:100%;padding:14px;border:1px solid #dce3ef;
+ border-radius:10px;font-size:15px;background:white;
 }
 .primary{
- border:0;
- background:#2458d3;
- color:white;
- padding:14px 22px;
- border-radius:10px;
- font-weight:bold;
+ border:0;background:#2458d3;color:white;
+ padding:14px 22px;border-radius:10px;font-weight:bold;
  transition:.2s;
 }
 .primary:hover{background:#1745b5;transform:translateY(-1px)}
 .start-button{width:100%;margin-top:10px}
 .ranking-card{
- background:white;
- border-radius:15px;
- padding:20px;
- margin-top:20px;
- border:1px solid #e8edf5;
+ background:white;border-radius:15px;padding:20px;
+ margin-top:20px;border:1px solid #e8edf5;
 }
 .rank-item{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:13px 8px;
- border-bottom:1px solid #edf0f5;
- gap:10px;
+ display:flex;justify-content:space-between;
+ align-items:center;padding:13px 8px;
+ border-bottom:1px solid #edf0f5;gap:10px;
 }
 .rank-item:last-child{border-bottom:0}
 .rank-left{display:flex;align-items:center;gap:10px;min-width:0}
@@ -135,97 +93,56 @@ h2{font-size:21px;margin-bottom:16px}
 .rank-item.first{background:#fff9e8;border-radius:9px}
 .rank-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
 .rank-tabs button{
- padding:9px 13px;
- border:0;
- border-radius:8px;
- background:#edf1f8;
+ padding:9px 13px;border:0;border-radius:8px;background:#edf1f8;
 }
 .rank-tabs button.active{background:#2458d3;color:white}
 .small{font-size:12px;color:#64748b}
 .exam-top{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- flex-wrap:wrap;
- margin-bottom:20px;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px;
 }
 .timer{
- background:#fff1f1;
- color:#d11;
- padding:10px 15px;
- border-radius:10px;
- font-weight:bold;
- font-size:19px;
+ background:#fff1f1;color:#d11;padding:10px 15px;
+ border-radius:10px;font-weight:bold;font-size:19px;
 }
 .progress-wrap{
- height:8px;
- background:#e8edf5;
- border-radius:20px;
- overflow:hidden;
- margin:15px 0 22px;
+ height:8px;background:#e8edf5;border-radius:20px;
+ overflow:hidden;margin:15px 0 22px;
 }
-.progress{
- height:100%;
- width:0;
- background:#2458d3;
- transition:.2s;
-}
+.progress{height:100%;width:0;background:#2458d3;transition:.2s}
 .subject-label{
- display:inline-block;
- background:#eaf0ff;
- color:#2458d3;
- padding:7px 12px;
- border-radius:8px;
- font-size:13px;
- font-weight:bold;
- margin-bottom:14px;
+ display:inline-block;background:#eaf0ff;color:#2458d3;
+ padding:7px 12px;border-radius:8px;font-size:13px;
+ font-weight:bold;margin-bottom:14px;
 }
 .question-title{font-size:20px;line-height:1.5;margin-bottom:18px}
 .answers{display:grid;gap:11px}
 .answer{
- text-align:left;
- padding:14px;
- border:1px solid #dce3ef;
- background:white;
- border-radius:10px;
- transition:.15s;
+ text-align:left;padding:14px;border:1px solid #dce3ef;
+ background:white;border-radius:10px;transition:.15s;
 }
 .answer:hover{border-color:#2458d3;background:#f5f8ff}
 .answer.selected{border:2px solid #2458d3;background:#edf3ff}
 .exam-actions{
- display:flex;
- justify-content:space-between;
- gap:10px;
- margin-top:25px;
+ display:flex;justify-content:space-between;
+ gap:10px;margin-top:25px;
 }
 .secondary{
- padding:12px 18px;
- border:1px solid #dce3ef;
- background:white;
- border-radius:10px;
+ padding:12px 18px;border:1px solid #dce3ef;
+ background:white;border-radius:10px;
 }
 .secondary:disabled{opacity:.4;cursor:not-allowed}
 .result{text-align:center}
 .result-score{
- font-size:42px;
- font-weight:800;
- color:#2458d3;
- margin:18px 0;
+ font-size:42px;font-weight:800;color:#2458d3;margin:18px 0;
 }
 .score-row{
- display:flex;
- justify-content:space-between;
- padding:13px 5px;
- border-bottom:1px solid #edf0f5;
+ display:flex;justify-content:space-between;
+ padding:13px 5px;border-bottom:1px solid #edf0f5;
 }
 footer{
- position:relative;
- z-index:1;
- text-align:center;
- padding:25px;
- color:#718096;
- font-size:13px;
+ position:relative;z-index:1;text-align:center;
+ padding:25px;color:#718096;font-size:13px;
 }
 @media(max-width:600px){
  header{padding:15px 4%}
@@ -259,13 +176,10 @@ footer{
 
 <main>
 
-<!-- BOSH SAHIFA -->
 <section id="home">
  <div class="panel hero">
   <h1 id="heroTitle">4-sinflar olimpiadasiga xush kelibsiz!</h1>
-  <p id="heroText">
-   Bilimingizni sinab ko‘ring. 30 ta savol, 3 ta fan va 60 daqiqa vaqt.
-  </p>
+  <p id="heroText">Bilimingizni sinab ko‘ring. 30 ta savol, 3 ta fan va 60 daqiqa vaqt.</p>
  </div>
 
  <div class="panel">
@@ -284,9 +198,7 @@ footer{
     <option value="4-V">4-V</option>
    </select>
   </div>
-  <button class="primary start-button" id="startBtn" onclick="startExam()">
-   Olimpiadani boshlash →
-  </button>
+  <button class="primary start-button" id="startBtn" onclick="startExam()">Olimpiadani boshlash →</button>
  </div>
 
  <div class="ranking-card">
@@ -312,7 +224,6 @@ footer{
  </div>
 </section>
 
-<!-- TEST -->
 <section id="exam" class="hidden">
  <div class="panel">
   <div class="exam-top">
@@ -322,24 +233,16 @@ footer{
    </div>
    <div class="timer" id="timer">60:00</div>
   </div>
-
-  <div class="progress-wrap">
-   <div class="progress" id="progress"></div>
-  </div>
-
+  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
   <div id="questionArea"></div>
-
   <div class="exam-actions">
    <button class="secondary" id="prevBtn" onclick="move(-1)">← Oldingi</button>
    <button class="primary" id="nextBtn" onclick="move(1)">Keyingi →</button>
   </div>
-  <button class="secondary start-button" id="finishBtn" onclick="confirmFinish()">
-   Testni yakunlash
-  </button>
+  <button class="secondary start-button" id="finishBtn" onclick="confirmFinish()">Testni yakunlash</button>
  </div>
 </section>
 
-<!-- NATIJA -->
 <section id="result" class="hidden">
  <div class="panel result">
   <h1 id="resultTitle">🎉 Olimpiada yakunlandi!</h1>
@@ -347,7 +250,6 @@ footer{
   <div class="result-score" id="totalScore">0 / 50,0</div>
   <p id="resultText">Sizning natijangiz</p>
  </div>
-
  <div class="panel">
   <h2 id="detailTitle">Fanlar bo‘yicha natijalar</h2>
   <div class="score-row"><span id="subject0">Ona tili</span><strong id="score0">0 ball</strong></div>
@@ -365,10 +267,10 @@ footer{
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* SUPABASE ULASH — faqat natijalarni umumiy bazada saqlash uchun */
-const SUPABASE_URL = "https://rbxedyjpqecvsstckhot.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_sOLBr8KwS8gSCtr9QNyrmQ_VMHIy-bv";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+/* SUPABASE */
+const SUPABASE_URL="https://rbxedyjpqecvsstckhot.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_sOLBr8KwS8gSCtr9QNyrmQ_VMHIy-bv";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 
 /* TIL */
 let lang="uz";
@@ -451,7 +353,6 @@ function setLang(value){
  document.getElementById("uzBtn").classList.toggle("active",value==="uz");
  document.getElementById("ruBtn").classList.toggle("active",value==="ru");
  const t=translations[lang];
-
  document.getElementById("heroTitle").textContent=t.heroTitle;
  document.getElementById("heroText").textContent=t.heroText;
  document.getElementById("studentTitle").textContent=t.studentTitle;
@@ -471,87 +372,125 @@ function setLang(value){
  document.getElementById("correctLabel").textContent=t.correct;
  document.getElementById("wrongLabel").textContent=t.wrong;
  document.getElementById("homeBtn").textContent=t.home;
-
  document.querySelectorAll("#studentClass option")[0].textContent=t.classPlaceholder;
  if(!document.getElementById("exam").classList.contains("hidden"))render();
 }
 
-/* SAVOLLAR
-   30 ta olimpiada savoli: foydalanuvchi yuborgan savollar asosida.
-   subject: 0=Ona tili, 1=O‘qish, 2=Matematika
-*/
+/* 30 TA YANGI SAVOL */
 const questions=[
-/* ONA TILI: 3 ta 0.9, 3 ta 1.5, 4 ta 2.6 */
-{subject:0,points:.9,q:"Nuqtalar o‘rniga a yoki o unlilaridan mosini qo‘ying: d...raxt, q...lam, b...la, ...na.",opts:["Daraxt, qalam, bola, ona","Doraxt, qolam, bala, ana","Daraxt, qolam, bola, ana","Doraxt, qalam, bala, ona"],correct:0,ru:"Вставьте вместо точек подходящие гласные a или o: d...raxt, q...lam, b...la, ...na.",ro:["Daraxt, qalam, bola, ona","Doraxt, qolam, bala, ana","Daraxt, qolam, bola, ana","Doraxt, qalam, bala, ona"]},
-{subject:0,points:.9,q:"Gapning bosh bo‘laklari nechaga bo‘linadi?",opts:["Ikkiga: ega va kesim","Uchga: ega, kesim va hol","To‘rtga","Bo‘linmaydi"],correct:0,ru:"На сколько частей делятся главные члены предложения?",ro:["На две: подлежащее и сказуемое","На три: подлежащее, сказуемое и обстоятельство","На четыре","Не делятся"]},
-{subject:0,points:.9,q:"Berilgan so‘zlardan gap tuzing: dalalar, quyoshning, uzra, zarrin.",opts:["Quyoshning zarrin nurlari dalalar uzra taraladi.","Dalalar quyoshning uzra zarrin taraladi.","Zarrin dalalar quyoshning nurlari uzra.","Uzra dalalar taraladi quyoshning zarrin."],correct:0,ru:"Составьте предложение из данных слов: dalalar, quyoshning, uzra, zarrin.",ro:["Золотые лучи солнца распространяются над полями.","Поля солнца над золотыми распространяются.","Золотые поля лучи солнца над.","Над поля распространяются солнца золотые."]},
-{subject:0,points:1.5,q:"Sodda gaplarning nechta turi bor?",opts:["Ikki: sodda yig‘iq va sodda yoyiq gap","Birta","Uchta","To‘rtta"],correct:0,ru:"Сколько видов простых предложений существует?",ro:["Два: распространённое и нераспространённое","Один","Три","Четыре"]},
-{subject:0,points:1.5,q:"“Galereya” so‘zining lug‘aviy ma’nosini toping.",opts:["San’at asarlari namoyish etiladigan joy","Kitoblar sotiladigan do‘kon","Sport musobaqasi o‘tkaziladigan joy","Dars o‘tiladigan xona"],correct:0,ru:"Найдите лексическое значение слова «галерея».",ro:["Место, где выставляют произведения искусства","Магазин, где продают книги","Место проведения спортивных соревнований","Класс, где проходят уроки"]},
-{subject:0,points:1.5,q:"Tarvuzning vatani qayer?",opts:["Afrika","Yevropa","Avstraliya","Antarktida"],correct:0,ru:"Где родина арбуза?",ro:["Африка","Европа","Австралия","Антарктида"]},
-{subject:0,points:2.6,q:"Ma’nodosh bo‘lmagan so‘zni toping.",opts:["Chiroyli","Go‘zal","Ko‘rkam","Xunuk"],correct:3,ru:"Найдите слово, которое не является синонимом остальных.",ro:["Красивый","Прекрасный","Статный","Некрасивый"]},
-{subject:0,points:2.6,q:"Ma’nosi bir-biriga zid, qarama-qarshi bo‘lgan so‘zlar qanday so‘zlar deyiladi?",opts:["Antonimlar","Sinonimlar","Omonimlar","Uyadosh so‘zlar"],correct:0,ru:"Как называются слова с противоположным значением?",ro:["Антонимы","Синонимы","Омонимы","Однокоренные слова"]},
-{subject:0,points:2.6,q:"Topishmoqning javobini toping: “Gulsiz bo‘lar mevasi, shirin-shakar donasi”.",opts:["Anjir","Olma","Uzum","Anor"],correct:0,ru:"Отгадайте загадку: «Плод без цветка, сладкие-сладкие зёрнышки».",ro:["Инжир","Яблоко","Виноград","Гранат"]},
-{subject:0,points:2.6,q:"Saksovul qayerda o‘sadi?",opts:["Cho‘l va qumli hududlarda","Faqat baland tog‘larda","Suv ostida","Faqat o‘rmonlarda"],correct:0,ru:"Где растёт саксаул?",ro:["В пустынях и песчаных местностях","Только высоко в горах","Под водой","Только в лесах"]},
 
-/* O‘QISH: 3 ta 0.9, 4 ta 1.5, 3 ta 2.6 */
-{subject:1,points:.9,q:"Abdulla Oripov qachon va qayerda tug‘ilgan?",opts:["1941-yil 21-martda, Qashqadaryoda","1940-yil 21-martda, Toshkentda","1941-yil 1-sentabrda, Samarqandda","1942-yil 21-iyunda, Buxoroda"],correct:0,ru:"Когда и где родился Абдулла Арипов?",ro:["21 марта 1941 года, в Кашкадарье","21 марта 1940 года, в Ташкенте","1 сентября 1941 года, в Самарканде","21 июня 1942 года, в Бухаре"]},
-{subject:1,points:.9,q:"“Ojiz” so‘zining ma’nosini toping.",opts:["Kuchsiz, zaif","Jasur, botir","Aqlli, dono","Quvnoq, xushchaqchaq"],correct:0,ru:"Найдите значение слова «ojiz».",ro:["Слабый, немощный","Смелый, храбрый","Умный, мудрый","Весёлый, жизнерадостный"]},
-{subject:1,points:.9,q:"“Kurant” so‘zining ma’nosi nima?",opts:["Musiqali bong uradigan minora soati","Qo‘l soati turi","Musiqa asbobi","Eski kitob nomi"],correct:0,ru:"Что означает слово «куранты»?",ro:["Башенные часы с музыкальным боем","Вид наручных часов","Музыкальный инструмент","Название старинной книги"]},
-{subject:1,points:1.5,q:"“Uloqda” hikoyasini kim yozgan?",opts:["Abdulla Qodiriy","Abdulla Oripov","Po‘lat Mo‘min","G‘afur G‘ulom"],correct:0,ru:"Кто написал рассказ «Улокда»?",ro:["Абдулла Кадыри","Абдулла Арипов","Пулат Мумин","Гафур Гулям"]},
-{subject:1,points:1.5,q:"“Kamzul” so‘zining lug‘aviy ma’nosini toping.",opts:["Yengsiz, kalta erkaklar kiyimi","Uzun ayollar ko‘ylagi","Bosh kiyim","Qishki oyoq kiyim"],correct:0,ru:"Найдите лексическое значение слова «камзул».",ro:["Короткая мужская одежда без рукавов","Длинное женское платье","Головной убор","Зимняя обувь"]},
-{subject:1,points:1.5,q:"Po‘lat Mo‘minning she’riy to‘plamlari to‘g‘ri ko‘rsatilgan qatorni toping.",opts:["“Sayrang, qushlar”, “Hunardan unar”","“O‘tkan kunlar”, “Mehrobdan chayon”","“Shum bola”, “Yodgor”","“Dunyoning ishlari”, “Oq kema”"],correct:0,ru:"Найдите ряд, в котором правильно указаны поэтические сборники Пулата Мумина.",ro:["«Пойте, птицы», «От ремесла будет польза»","«Минувшие дни», «Скорпион из алтаря»","«Озорник», «Ёдгор»","«Дела мира», «Белый пароход»"]},
-{subject:1,points:1.5,q:"“Sentabr nega xafa bo‘lardi?” hikoyasini kim yozgan?",opts:["Iris Revyu","Abdulla Qodiriy","Po‘lat Mo‘min","Zahro Hasanova"],correct:0,ru:"Кто написал рассказ «Почему Сентябрь грустил?»",ro:["Ирис Ревью","Абдулла Кадыри","Пулат Мумин","Захро Хасанова"]},
-{subject:1,points:2.6,q:"Epitet nima?",opts:["Narsa-hodisaning belgisini obrazli va ta’sirchan ifodalovchi sifatlash","So‘zlarning qarama-qarshi ma’nosi","Voqealar ketma-ketligi","She’rning oxiridagi qofiya"],correct:0,ru:"Что такое эпитет?",ro:["Образное и выразительное определение признака предмета или явления","Противоположное значение слов","Последовательность событий","Рифма в конце стихотворения"]},
-{subject:1,points:2.6,q:"To‘qima voqealar va qahramonlar ishtirok etadigan, ko‘pincha yaxshilik yomonlik ustidan g‘alaba qozonadigan badiiy asar nima deyiladi?",opts:["Ertak","Maqol","Topishmoq","Xabar"],correct:0,ru:"Как называется художественное произведение с вымышленными событиями и героями, в котором добро часто побеждает зло?",ro:["Сказка","Пословица","Загадка","Сообщение"]},
-{subject:1,points:2.6,q:"“Bulut” she’rining muallifi kim?",opts:["Abdulla Oripov","Abdulla Qodiriy","Po‘lat Mo‘min","G‘afur G‘ulom"],correct:0,ru:"Кто автор стихотворения «Облако»?",ro:["Абдулла Арипов","Абдулла Кадыри","Пулат Мумин","Гафур Гулям"]},
+/* ONA TILI: 17.6 ball */
 
-/* MATEMATIKA: 4 ta 0.9, 3 ta 1.5, 3 ta 2.6 */
-{subject:2,points:.9,q:"Tenglamani yeching: x + 46 = 99 − 17.",opts:["36","46","26","54"],correct:0,ru:"Решите уравнение: x + 46 = 99 − 17.",ro:["36","46","26","54"]},
-{subject:2,points:.9,q:"Toshkentning O‘zbekiston poytaxti sifatidagi sanasini tenglamalar yordamida aniqlang. Birinchi tenglamaning ildizi kunni, ikkinchisining ildizi oy raqamini bildiradi. x va y ni toping: x + (278 + 366) = 661; (180 − 63) − y = 109.",opts:["17-avgust","17-sentabr","18-avgust","16-iyul"],correct:0,ru:"Определите дату, используя уравнения. Корень первого уравнения обозначает день, а корень второго — номер месяца. Найдите x и y: x + (278 + 366) = 661; (180 − 63) − y = 109.",ro:["17 августа","17 сентября","18 августа","16 июля"]},
-{subject:2,points:.9,q:"Desimetrlarda ifodalang: 60 cm + 400 mm + 1 m 6 dm.",opts:["26 dm","20 dm","16 dm","24 dm"],correct:0,ru:"Выразите в дециметрах: 60 см + 400 мм + 1 м 6 дм.",ro:["26 дм","20 дм","16 дм","24 дм"]},
-{subject:2,points:.9,q:"Ifodaning qiymatini hisoblang: 293 − 7000 : (87 × 5 + 565).",opts:["286","293","2860","279"],correct:0,ru:"Вычислите значение выражения: 293 − 7000 : (87 × 5 + 565).",ro:["286","293","2860","279"]},
-{subject:2,points:1.5,q:"Sentabr oyida muzeyga 2900 kishi tashrif buyurdi. Bu oktabr oyidagiga nisbatan 1300 kishi kam. Muzeyga shu ikki oyda jami necha kishi tashrif buyurgan?",opts:["7100 kishi","5800 kishi","4200 kishi","6200 kishi"],correct:0,ru:"В сентябре музей посетили 2900 человек. Это на 1300 человек меньше, чем в октябре. Сколько всего человек посетили музей за эти два месяца?",ro:["7100 человек","5800 человек","4200 человек","6200 человек"]},
-{subject:2,points:1.5,q:"Ifodaning qiymatini hisoblang: 880 − 6300 : (43 + 27).",opts:["790","800","810","770"],correct:0,ru:"Вычислите значение выражения: 880 − 6300 : (43 + 27).",ro:["790","800","810","770"]},
-{subject:2,points:1.5,q:"Tushirib qoldirilgan amal belgilarini (+, −, ×, :) shunday qo‘yingki, tenglik to‘g‘ri bo‘lsin: 24 ... 3 ... 8 = 16.",opts:["24 : 3 + 8 = 16","24 − 3 × 8 = 16","24 + 3 − 8 = 16","24 : 3 × 8 = 16"],correct:0,ru:"Вставьте знаки действий (+, −, ×, :) так, чтобы равенство стало верным: 24 ... 3 ... 8 = 16.",ro:["24 : 3 + 8 = 16","24 − 3 × 8 = 16","24 + 3 − 8 = 16","24 : 3 × 8 = 16"]},
-{subject:2,points:2.6,q:"25 sonini 8 ga bo‘lganda qoldiq nechaga teng bo‘ladi?",opts:["1","2","3","5"],correct:0,ru:"Чему равен остаток при делении числа 25 на 8?",ro:["1","2","3","5"]},
-{subject:2,points:2.6,q:"Qo‘shishning guruhlash xossasidan foydalaning va ifodalarni taqqoslang: (32 + c) + 6 ... c + (7 + 31).",opts:["=","<",">","Taqqoslab bo‘lmaydi"],correct:0,ru:"Используя сочетательное свойство сложения, сравните выражения: (32 + c) + 6 ... c + (7 + 31).",ro:["=","<",">","Нельзя сравнить"]},
-{subject:2,points:2.6,q:"Kvadratning perimetri 292 cm. Uning bir tomoni uzunligini toping.",opts:["73 cm","74 cm","72 cm","76 cm"],correct:0,ru:"Периметр квадрата равен 292 см. Найдите длину одной его стороны.",ro:["73 см","74 см","72 см","76 см"]}
+{subject:0,points:.9,q:"Gaplar orqali bildirilgan fikr nima deyiladi?",opts:["Nutq","Matn","So‘z","Bo‘g‘in"],correct:0,ru:"Как называется мысль, выраженная с помощью предложений?",ro:["Речь","Текст","Слово","Слог"]},
+
+{subject:0,points:.9,q:"A va O unlilari qatnashgan so‘zlarni imloviy jihatdan to‘g‘ri yozilgan qatorni toping.",opts:["Navkar, novvoy, shovla, tomosha","Novkar, navvoy, shavla, tomosha","Navkar, navvoy, shovla, tamasha","Novkar, novvoy, shavla, tamasha"],correct:0,ru:"Найдите ряд слов, правильно написанных с гласными А и О.",ro:["Navkar, novvoy, shovla, tomosha","Novkar, navvoy, shavla, tomosha","Navkar, navvoy, shovla, tamasha","Novkar, novvoy, shavla, tamasha"]},
+
+{subject:0,points:.9,q:"Nuqtalar o‘rniga X va H undoshlaridan mosini qo‘yib, so‘zlarni hosil qiling: me...ribon, ...unar, ...ursand, ja...on.",opts:["Mehribon, hunar, xursand, jahon","Mexribon, xunar, hursand, jaxon","Mehribon, xunar, xursand, jahon","Mexribon, hunar, hursand, jaxon"],correct:0,ru:"Вставьте подходящие согласные X и H: me...ribon, ...unar, ...ursand, ja...on.",ro:["Mehribon, hunar, xursand, jahon","Mexribon, xunar, hursand, jaxon","Mehribon, xunar, xursand, jahon","Mexribon, hunar, hursand, jaxon"]},
+
+{subject:0,points:1.5,q:"Qaysi qatordagi so‘zlarni talaffuz qilganda so‘z oxiridagi tovush tushib qolishi mumkin?",opts:["Do‘st, go‘sht, daraxt","Ona, bola, dala","Kitob, maktab, qalam","Olma, anor, uzum"],correct:0,ru:"В каком ряду при произношении слов может выпадать конечный звук?",ro:["Do‘st, go‘sht, daraxt","Ona, bola, dala","Kitob, maktab, qalam","Olma, anor, uzum"]},
+
+{subject:0,points:1.5,q:"Noto‘g‘ri fikrni toping.",opts:["Egalik qo‘shimchalari so‘zning kimga tegishli ekanini bildiradi.","Egalik qo‘shimchalari so‘z yasovchi qo‘shimchalardir.","-m, -im qo‘shimchalari birinchi shaxs birlikni bildiradi.","Egalik qo‘shimchalari shaxs va sonni bildiradi."],correct:1,ru:"Найдите неверное утверждение.",ro:["Притяжательные окончания показывают, кому принадлежит предмет.","Притяжательные окончания образуют новые слова.","Окончания -m, -im обозначают первое лицо единственного числа.","Притяжательные окончания обозначают лицо и число."]},
+
+{subject:0,points:1.5,q:"Ma’nodosh so‘zlar deb nimaga aytiladi?",opts:["Bir-biriga yaqin yoki bir xil ma’noni bildiruvchi so‘zlarga","Qarama-qarshi ma’noli so‘zlarga","Bir xil yozilib, har xil ma’no bildiruvchi so‘zlarga","Faqat bir bo‘g‘inli so‘zlarga"],correct:0,ru:"Какие слова называются синонимами?",ro:["Слова с близким или одинаковым значением","Слова с противоположным значением","Слова, одинаково пишущиеся, но имеющие разные значения","Только односложные слова"]},
+
+{subject:0,points:2.6,q:"Chiqish kelishigi odatda qaysi so‘zlarni o‘zaro bog‘laydi?",opts:["Otni fe’l turkumidagi so‘zga","Faqat ikkita sifatni","Sonni ravishga","Faqat ikkita fe’lni"],correct:0,ru:"Какие слова обычно связывает исходный падеж?",ro:["Существительное с глаголом","Только два прилагательных","Числительное с наречием","Только два глагола"]},
+
+{subject:0,points:2.6,q:"Nuqtalar o‘rniga -ga, -qa, -ka qo‘shimchalarini to‘g‘ri qo‘yilgan qatorni toping.",opts:["Yurakka, qishloqqa, maktabga","Yurakga, qishloqga, maktabqa","Yurakka, qishloqka, maktabqa","Yurakqa, qishloqqa, maktabka"],correct:0,ru:"Найдите ряд, в котором правильно употреблены окончания -ga, -qa, -ka.",ro:["Yurakka, qishloqqa, maktabga","Yurakga, qishloqga, maktabqa","Yurakka, qishloqka, maktabqa","Yurakqa, qishloqqa, maktabka"]},
+
+{subject:0,points:2.6,q:"Madina va Karima qo‘shnisi Arofat xolanikiga yordamga chiqishdi. Ushbu gapda nechta so‘z bosh kelishikda qo‘llangan?",opts:["4 ta","3 ta","5 ta","6 ta"],correct:0,ru:"Мадина и Карима пошли помогать своей соседке тёте Арофат. Сколько слов в этом предложении употреблено в именительном падеже?",ro:["4","3","5","6"]},
+
+{subject:0,points:2.6,q:"Mirob kim?",opts:["Suvni ariqlar orqali taqsimlab, boshqarib turuvchi kishi","Bog‘da daraxt ekadigan kishi","Dehqonchilik mahsulotlarini sotuvchi kishi","Binolarni loyihalashtiruvchi kishi"],correct:0,ru:"Кто такой мироб?",ro:["Человек, распределяющий воду по каналам","Человек, сажающий деревья в саду","Продавец сельскохозяйственной продукции","Человек, проектирующий здания"]},
+
+/* O‘QISH: 16.5 ball */
+
+{subject:1,points:.9,q:"O‘zbekiston Respublikasi Davlat madhiyasining so‘zlarini kim yozgan?",opts:["Abdulla Qosimiy","Abdulla Oripov","Oripov Davron","Mutal Burhonov"],correct:1,ru:"Кто написал слова Государственного гимна Республики Узбекистан?",ro:["Абдулла Косимий","Абдулла Арипов","Даврон Орипов","Мутал Бурханов"]},
+
+{subject:1,points:.9,q:"O‘zbekiston Respublikasi Davlat bayrog‘i qachon qabul qilingan?",opts:["1991-yil 18-noyabr","1991-yil 1-sentabr","1992-yil 8-dekabr","1992-yil 10-dekabr"],correct:0,ru:"Когда был принят Государственный флаг Республики Узбекистан?",ro:["18 ноября 1991 года","1 сентября 1991 года","8 декабря 1992 года","10 декабря 1992 года"]},
+
+{subject:1,points:.9,q:"O‘zbekiston bayrog‘idagi 12 ta yulduz nimani anglatadi?",opts:["Qadimiy taqvim va 12 oyni ifodalaydi","Faqat 12 ta shaharni anglatadi","12 ta daryoni ifodalaydi","12 ta davlatni anglatadi"],correct:0,ru:"Что символизируют 12 звёзд на флаге Узбекистана?",ro:["Древний календарь и 12 месяцев","Только 12 городов","12 рек","12 государств"]},
+
+{subject:1,points:1.5,q:"Topishmoqning javobini toping: “Toyim bor kishnamaydi, yoz bo‘yi ishlamaydi”.",opts:["Chana","Velosiped","Arava","Qayiq"],correct:0,ru:"Отгадайте загадку: «Есть у меня транспорт, который не ржёт и всё лето без дела стоит».",ro:["Сани","Велосипед","Телега","Лодка"]},
+
+{subject:1,points:1.5,q:"Chang‘ida uchish qanday sport turiga kiradi?",opts:["Qishki sport turi","Yozgi suv sporti","Yengil atletika turi","Jamoaviy to‘p o‘yini"],correct:0,ru:"К какому виду спорта относится катание на лыжах?",ro:["К зимним видам спорта","К летним водным видам спорта","К лёгкой атлетике","К командным играм с мячом"]},
+
+{subject:1,points:1.5,q:"10-dekabr O‘zbekiston tarixida qanday sana hisoblanadi?",opts:["Davlat madhiyasi qabul qilingan kun","Davlat bayrog‘i qabul qilingan kun","Konstitutsiya qabul qilingan kun","Mustaqillik e’lon qilingan kun"],correct:0,ru:"Какое событие отмечается в истории Узбекистана 10 декабря?",ro:["День принятия Государственного гимна","День принятия Государственного флага","День принятия Конституции","День провозглашения независимости"]},
+
+{subject:1,points:1.5,q:"O‘zbekiston Respublikasi Konstitutsiyasi nima uchun kerak?",opts:["Fuqarolarning huquq va erkinliklarini hamda davlat boshqaruvining asoslarini belgilash uchun","Faqat maktab dars jadvalini tuzish uchun","Faqat bayram kunlarini belgilash uchun","Faqat sport musobaqalarini boshqarish uchun"],correct:0,ru:"Для чего нужна Конституция Республики Узбекистан?",ro:["Для определения прав и свобод граждан и основ государственного управления","Только для составления школьного расписания","Только для определения праздничных дней","Только для управления спортивными соревнованиями"]},
+
+{subject:1,points:2.6,q:"Amir Temur kim bo‘lgan?",opts:["Buyuk davlat arbobi, sarkarda va markazlashgan davlat asoschisi","Mashhur rassom va bastakor","Faqat sayyoh va geograf","Buyuk shoir va tabiatshunos"],correct:0,ru:"Кем был Амир Темур?",ro:["Великий государственный деятель, полководец и основатель централизованного государства","Известный художник и композитор","Только путешественник и географ","Великий поэт и натуралист"]},
+
+{subject:1,points:2.6,q:"Rivoyat deb nimaga aytiladi?",opts:["Tarixiy shaxslar, joylar yoki voqealar haqida xalq orasida tarqalgan hikoyaga","Faqat hayvonlar ishtirokidagi she’rga","Qoidalar yozilgan ilmiy kitobga","Biror narsani yashirin tasvirlaydigan qisqa savolga"],correct:0,ru:"Что называется преданием?",ro:["Рассказу, распространённому в народе об исторических личностях, местах или событиях","Стихотворению только с участием животных","Научной книге с правилами","Короткому вопросу, описывающему предмет в скрытой форме"]},
+
+{subject:1,points:2.6,q:"Ertak va masalning bir-biridan asosiy farqi nimada?",opts:["Ertakda xayoliy voqealar keng tasvirlanadi, masalda esa ko‘pincha ibratli xulosa beriladi","Ertak faqat she’rda, masal faqat qo‘shiqda yoziladi","Masalda hech qachon hayvonlar qatnashmaydi","Ertak faqat tarixiy hujjatlardan iborat bo‘ladi"],correct:0,ru:"В чём главное различие между сказкой и басней?",ro:["В сказке широко описываются вымышленные события, а басня обычно содержит поучительный вывод","Сказка пишется только стихами, а басня только песнями","В басне никогда не участвуют животные","Сказка состоит только из исторических документов"]},
+
+/* MATEMATIKA: 15.9 ball */
+
+{subject:2,points:.9,q:"Tenglamani yeching: 1845 + y = 2250 × 2.",opts:["2655","2505","2755","2455"],correct:0,ru:"Решите уравнение: 1845 + y = 2250 × 2.",ro:["2655","2505","2755","2455"]},
+
+{subject:2,points:.9,q:"Amallar tartibiga rioya qilib hisoblang: 5845 : 4 × 4 − 2845 × 4 : 10 + 1892.",opts:["6599","6699","6499","6799"],correct:0,ru:"Вычислите, соблюдая порядок действий: 5845 : 4 × 4 − 2845 × 4 : 10 + 1892.",ro:["6599","6699","6499","6799"]},
+
+{subject:2,points:.9,q:"To‘g‘ri to‘rtburchakning yuzi 54 cm², eni 6 cm. Uning bo‘yini toping.",opts:["9 cm","8 cm","10 cm","7 cm"],correct:0,ru:"Площадь прямоугольника равна 54 см², ширина — 6 см. Найдите его длину.",ro:["9 см","8 см","10 см","7 см"]},
+
+{subject:2,points:.9,q:"To‘qimachilik fabrikasida 612000 metr gazlama ishlab chiqarildi. Barcha gazlamaning 4/10 qismi tikuv sexiga, 2/9 qismi do‘konga yuborildi. Fabrikada necha metr gazlama qoldi?",opts:["231200 metr","241200 metr","221200 metr","251200 metr"],correct:0,ru:"На текстильной фабрике произвели 612000 метров ткани. 4/10 всей ткани отправили в швейный цех, а 2/9 — в магазин. Сколько метров ткани осталось на фабрике?",ro:["231200 метров","241200 метров","221200 метров","251200 метров"]},
+
+{subject:2,points:1.5,q:"Ifodaning qiymatini toping: (47 q − 2 t 5 q) × 3 + 2 q 43 kg.",opts:["6843 kg","6743 kg","6943 kg","6643 kg"],correct:0,ru:"Найдите значение выражения: (47 ц − 2 т 5 ц) × 3 + 2 ц 43 кг.",ro:["6843 кг","6743 кг","6943 кг","6643 кг"]},
+
+{subject:2,points:1.5,q:"Tenglamani yeching: 5 × (x − 25) = 250 × 2.",opts:["125","115","135","105"],correct:0,ru:"Решите уравнение: 5 × (x − 25) = 250 × 2.",ro:["125","115","135","105"]},
+
+{subject:2,points:1.5,q:"Ifodaning qiymatini hisoblang: 3 t 17 q + 25 q 42 kg − 2 t 14 kg.",opts:["5 t 2 q 28 kg","5 t 3 q 28 kg","4 t 2 q 28 kg","5 t 2 q 38 kg"],correct:0,ru:"Вычислите: 3 т 17 ц + 25 ц 42 кг − 2 т 14 кг.",ro:["5 т 2 ц 28 кг","5 т 3 ц 28 кг","4 т 2 ц 28 кг","5 т 2 ц 38 кг"]},
+
+{subject:2,points:2.6,q:"Maktabda 876 nafar o‘g‘il bola va ulardan 128 nafar ko‘p qiz bola o‘qiydi. Dushanba kuni 27 nafar o‘g‘il bola va ulardan 3 marta kam qiz bola kelmadi. Dushanba kuni maktabda necha nafar o‘quvchi bo‘lgan?",opts:["1844 nafar","1854 nafar","1834 nafar","1864 nafar"],correct:0,ru:"В школе учатся 876 мальчиков, а девочек на 128 больше. В понедельник не пришли 27 мальчиков и девочек в 3 раза меньше. Сколько учеников было в школе в понедельник?",ro:["1844 ученика","1854 ученика","1834 ученика","1864 ученика"]},
+
+{subject:2,points:2.6,q:"Istirohat bog‘iga kirish uchun 20 ta chipta 350000 so‘m turadi. Agar 37 ta chipta sotib olinsa, 20 ta chipta narxiga nisbatan yana necha so‘m ko‘p to‘lash kerak bo‘ladi?",opts:["297500 so‘m","287500 so‘m","307500 so‘m","317500 so‘m"],correct:0,ru:"20 билетов в парк отдыха стоят 350000 сумов. Если купить 37 билетов, на сколько сумов больше придётся заплатить по сравнению с ценой 20 билетов?",ro:["297500 сумов","287500 сумов","307500 сумов","317500 сумов"]},
+
+{subject:2,points:2.6,q:"Eng kichik o‘lchov birligiga keltiring va hisoblang: (4 km 326 m + 6 km 26 m) × 2 + 50 km 8 m.",opts:["70712 m","70612 m","70812 m","70512 m"],correct:0,ru:"Выразите в наименьших единицах измерения и вычислите: (4 км 326 м + 6 км 26 м) × 2 + 50 км 8 м.",ro:["70712 м","70612 м","70812 м","70512 м"]}
+
 ];
 
 /* TEST HOLATI */
 let answers={};
 let examQuestions=[];
 let current=0;
-
-/* Har bir savolning javob variantlarini aralashtirish.
-   To‘g‘ri javob matni o‘zgarmaydi; UZ va RU variantlari birga ko‘chadi. */
-function shuffleQuestions(source){
- return source.map(q=>{
-  const order=[0,1,2,3];
-  for(let i=order.length-1;i>0;i--){
-   const j=Math.floor(Math.random()*(i+1));
-   [order[i],order[j]]=[order[j],order[i]];
-  }
-  return {
-   ...q,
-   opts:order.map(i=>q.opts[i]),
-   ro:q.ro?order.map(i=>q.ro[i]):q.ro,
-   correct:order.indexOf(q.correct)
-  };
- });
-}
 let time=3600;
 let timerInterval=null;
 let finished=false;
 let selectedStudent="";
 let selectedClass="";
 
+/* Savollarni fanlar ichida alohida aralashtirish.
+   Fanlar tartibi o‘zgarmaydi. Javoblar ham birga aralashtiriladi. */
+function shuffleArray(array){
+ const result=[...array];
+ for(let i=result.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [result[i],result[j]]=[result[j],result[i]];
+ }
+ return result;
+}
+
+function shuffleQuestions(source){
+ const result=[];
+ [0,1,2].forEach(subject=>{
+  const subjectQuestions=shuffleArray(source.filter(q=>q.subject===subject));
+  subjectQuestions.forEach(q=>{
+   const order=shuffleArray([0,1,2,3]);
+   result.push({
+    ...q,
+    opts:order.map(i=>q.opts[i]),
+    ro:q.ro?order.map(i=>q.ro[i]):q.ro,
+    correct:order.indexOf(q.correct)
+   });
+  });
+ });
+ return result;
+}
+
 function getResults(){
  try{return JSON.parse(localStorage.getItem("olimpiada_results")||"[]")}
  catch(e){return []}
 }
 
-/* Umumiy natijalarni Supabase'dan yuklash */
+/* SUPABASE NATIJALARINI YUKLASH */
 async function loadResultsFromSupabase(){
  try{
   const {data,error}=await supabaseClient
@@ -578,7 +517,7 @@ async function loadResultsFromSupabase(){
  }
 }
 
-/* Natijani saqlash: bir o‘quvchi qayta topshirsa, eski natijasi yangilanadi */
+/* NATIJANI SAQLASH */
 async function saveStudentResult(name,group,scores,total){
  const cleanName=name.trim();
  const result={
@@ -589,17 +528,15 @@ async function saveStudentResult(name,group,scores,total){
   date:new Date().toISOString()
  };
 
- /* Internet bo'lmasa ham natija shu qurilmada saqlanib qoladi */
  let results=getResults();
  const key=cleanName.toLocaleLowerCase();
  results=results.filter(x=>
-  !(x.name.trim().toLocaleLowerCase()===key && x.group===group)
+  !(x.name.trim().toLocaleLowerCase()===key&&x.group===group)
  );
  results.push(result);
  localStorage.setItem("olimpiada_results",JSON.stringify(results));
  renderRankings();
 
- /* Natijani barcha qurilmalarga umumiy Supabase bazasiga yozish */
  const {error}=await supabaseClient
   .from("olimpiada_results")
   .upsert({
@@ -620,7 +557,7 @@ async function saveStudentResult(name,group,scores,total){
  }
 }
 
-/* Sinflar reytingi */
+/* SINFLAR REYTINGI */
 function renderRankings(){
  const results=getResults();
  const groups=["4-A","4-B","4-D","4-E","4-F","4-G","4-M","4-V"];
@@ -646,11 +583,10 @@ function renderRankings(){
     <span class="rank-points">${x.total.toFixed(1)} ${translations[lang].points}</span>
    </div>`;
  });
-
  document.getElementById("classRanking").innerHTML=html||translations[lang].noResults;
 }
 
-/* Tanlangan sinf o‘quvchilari reytingi */
+/* O‘QUVCHILAR REYTINGI */
 function showClassRanking(group,button){
  const results=getResults();
  const students=results.filter(x=>x.group===group);
@@ -685,7 +621,7 @@ function escapeHTML(value){
  });
 }
 
-/* Testni boshlash */
+/* TESTNI BOSHLASH */
 function startExam(){
  const name=document.getElementById("studentName").value.trim();
  const group=document.getElementById("studentClass").value;
@@ -729,7 +665,7 @@ function startExam(){
  },1000);
 }
 
-/* Savolni ko‘rsatish */
+/* SAVOLNI KO‘RSATISH */
 function render(){
  const q=examQuestions[current];
  const t=translations[lang];
@@ -775,7 +711,7 @@ function move(direction){
  render();
 }
 
-/* Testni yakunlash */
+/* TESTNI YAKUNLASH */
 function confirmFinish(){
  if(finished)return;
  if(confirm(translations[lang].confirm)){
@@ -803,7 +739,6 @@ async function finishExam(){
 
  document.getElementById("exam").classList.add("hidden");
  document.getElementById("result").classList.remove("hidden");
-
  document.getElementById("resultStudent").textContent=
   selectedStudent+" | "+selectedClass;
 
@@ -817,11 +752,10 @@ async function finishExam(){
 
  document.getElementById("correctCount").textContent=correct+" / 30";
  document.getElementById("wrongCount").textContent=30-correct;
-
  window.scrollTo(0,0);
 }
 
-/* Bosh sahifaga qaytish */
+/* BOSH SAHIFAGA QAYTISH */
 function goHome(){
  document.getElementById("result").classList.add("hidden");
  document.getElementById("home").classList.remove("hidden");
@@ -829,7 +763,7 @@ function goHome(){
  window.scrollTo(0,0);
 }
 
-/* Dastlabki yuklash */
+/* DASTLABKI YUKLASH */
 renderRankings();
 loadResultsFromSupabase();
 </script>
